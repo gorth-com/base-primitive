@@ -1,21 +1,21 @@
-# @gorth-io/primitive
+# @gorth-com/primitive
 
 React UI components, Tailwind CSS themes, layouts, hooks, and TanStack integrations for the **gorth-io** ecosystem.
 
-| Includes                        | Public imports                                            |
-| ------------------------------- | --------------------------------------------------------- |
-| Custom components               | `@gorth-io/primitive/custom/*`                            |
-| Default components and patterns | `@gorth-io/primitive/default/*`, `pattern/*`              |
-| Layouts, providers, and hooks   | `@gorth-io/primitive/layouts/*`, `providers/*`, `hooks/*` |
-| TanStack, icons, and utilities  | `@gorth-io/primitive/cores/*`, `utils/*`                  |
-| Shared styles and assets        | `@gorth-io/primitive/globals.css`, `assets/*`             |
+| Includes                        | Public imports                                             |
+| ------------------------------- | ---------------------------------------------------------- |
+| Custom components               | `@gorth-com/primitive/custom/*`                            |
+| Default components and patterns | `@gorth-com/primitive/default/*`, `pattern/*`              |
+| Layouts, providers, and hooks   | `@gorth-com/primitive/layouts/*`, `providers/*`, `hooks/*` |
+| TanStack, icons, and utilities  | `@gorth-com/primitive/cores/*`, `utils/*`                  |
+| Shared styles and assets        | `@gorth-com/primitive/globals.css`, `assets/*`             |
 
 ## Installation
 
 Use Node.js 24 and install from the npm registry with Bun:
 
 ```bash
-bun add @gorth-io/primitive
+bun add @gorth-com/primitive
 ```
 
 React and React DOM are peer dependencies. Next.js integrations additionally use
@@ -26,7 +26,7 @@ Example dependency declaration (`0.0.0` is a demo version; replace it with an av
 ```json
 {
   "dependencies": {
-    "@gorth-io/primitive": "0.0.0"
+    "@gorth-com/primitive": "0.0.0"
   }
 }
 ```
@@ -39,13 +39,13 @@ registers its own component sources and build output, so consumers do not need a
 
 ```css
 @import "tailwindcss";
-@import "@gorth-io/primitive/globals.css";
+@import "@gorth-com/primitive/globals.css";
 
 @source "../**/*.{ts,tsx}";
 ```
 
 ```tsx
-import { Button } from "@gorth-io/primitive/custom/button";
+import { Button } from "@gorth-com/primitive/custom/button";
 
 export function Demo() {
   return <Button>Click me</Button>;
@@ -60,8 +60,8 @@ already mounts that provider, so applications do not need another progress wrapp
 ```tsx
 "use client";
 
-import { Button } from "@gorth-io/primitive/custom/button";
-import { useProgress } from "@gorth-io/primitive/hooks/use-progress";
+import { Button } from "@gorth-com/primitive/custom/button";
+import { useProgress } from "@gorth-com/primitive/hooks/use-progress";
 
 export function SaveButton({ save }: { save: () => Promise<void> }) {
   const { pending, run } = useProgress();
@@ -110,7 +110,7 @@ and notifications without reading application environment variables.
 ```tsx
 "use client";
 
-import { createCaller } from "@gorth-io/primitive/utils/caller";
+import { createCaller } from "@gorth-com/primitive/utils/caller";
 
 export const { caller, http, createQueryService, createMutationService } =
   createCaller({
@@ -127,8 +127,8 @@ export const useUser = createQueryService<{ name: string }, void>({
 ```
 
 Wrap query hooks in `QueryClientProvider` from
-`@gorth-io/primitive/cores/tanstack/query`. Mount `Toaster` from
-`@gorth-io/primitive/custom/toast` for default notifications, or pass `notify`
+`@gorth-com/primitive/cores/tanstack/query`. Mount `Toaster` from
+`@gorth-com/primitive/custom/toast` for default notifications, or pass `notify`
 to integrate an app's own toaster. A no-op `notify` disables notifications.
 
 - `caller`, `http`, `useCallerQuery`, `useCallerMutation`,
@@ -154,7 +154,7 @@ to integrate an app's own toaster. A no-op `notify` disables notifications.
 ### Server / Next.js Route Handler
 
 ```ts
-import { fetcher, toWebResponse } from "@gorth-io/primitive/utils/fetcher";
+import { fetcher, toWebResponse } from "@gorth-com/primitive/utils/fetcher";
 
 export async function GET() {
   const response = await fetcher({
@@ -189,5 +189,5 @@ Publish the package and update consumers before using new exports outside this r
 
 ## Related packages
 
-- [@gorth-io/structure](https://www.npmjs.com/package/@gorth-io/structure): HTTP, authentication coordination, and data infrastructure.
-- [@gorth-io/principle](https://www.npmjs.com/package/@gorth-io/principle): backend middleware and server integrations.
+- [@gorth-com/structure](https://www.npmjs.com/package/@gorth-com/structure): HTTP, authentication coordination, and data infrastructure.
+- [@gorth-com/principle](https://www.npmjs.com/package/@gorth-com/principle): backend middleware and server integrations.

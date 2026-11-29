@@ -49,6 +49,15 @@ import {
   SelectValue,
 } from "@/components/custom/select";
 import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/custom/pagination";
+import {
   Command,
   CommandEmpty,
   CommandGroup,
@@ -72,6 +81,7 @@ import {
 import { Button } from "@/components/custom/button";
 import { Badge } from "@/components/custom/badge";
 import { Input } from "@/components/ui/input";
+import { Field, FieldLabel } from "@/components/ui/field";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Tabs, TabsList, TabsTrigger } from "@/components/custom/tabs";
 import { Separator } from "@/components/ui/separator";
@@ -83,8 +93,6 @@ import {
   ArrowUp,
   ChevronsUpDown,
   EyeOff,
-  ChevronLeft,
-  ChevronRight,
   ChevronsLeft,
   ChevronsRight,
   Settings2,
@@ -93,7 +101,6 @@ import {
   PlusCircle,
   Upload,
   Search,
-  Ellipsis,
   Download,
   X,
   Rows3,
@@ -452,6 +459,7 @@ export function DataTablePaginationOldAll<TData extends RowData>({
   table,
   onPageChangeStart,
 }: DataTablePaginationAllProps<TData>) {
+  const pageSizeId = React.useId();
   const selectedRows = table.getFilteredSelectedRowModel().rows.length;
   const totalRows = table.getFilteredRowModel().rows.length;
 
@@ -465,8 +473,8 @@ export function DataTablePaginationOldAll<TData extends RowData>({
         selected.
       </div>
       <div className="flex items-center gap-6 lg:gap-8">
-        <div className="flex items-center gap-2">
-          <p className="text-sm font-medium">Rows per page</p>
+        <Field orientation="horizontal" className="w-auto items-center gap-2">
+          <FieldLabel htmlFor={pageSizeId}>Rows per page</FieldLabel>
           <Select
             items={[7, 10, 25, 50, 100].map((size) => ({
               label: String(size),
@@ -474,11 +482,12 @@ export function DataTablePaginationOldAll<TData extends RowData>({
             }))}
             value={`${table.state.pagination.pageSize}`}
             onValueChange={(value) => {
+              if (value === null) return;
               onPageChangeStart?.();
               table.setPageSize(Number(value));
             }}
           >
-            <SelectTrigger className="h-8 w-[70px]">
+            <SelectTrigger id={pageSizeId} className="h-8 w-[70px]">
               <SelectValue placeholder={table.state.pagination.pageSize} />
             </SelectTrigger>
             <SelectContent side="top">
@@ -491,64 +500,60 @@ export function DataTablePaginationOldAll<TData extends RowData>({
               </SelectGroup>
             </SelectContent>
           </Select>
-        </div>
+        </Field>
         <div className="flex w-[100px] items-center justify-center text-sm font-medium">
           Page {table.state.pagination.pageIndex + 1} of {table.getPageCount()}
         </div>
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="icon"
-            className="hidden size-8 lg:flex"
-            onClick={() => {
-              onPageChangeStart?.();
-              table.setPageIndex(0);
-            }}
-            disabled={!table.getCanPreviousPage()}
-          >
-            <span className="sr-only">Go to first page</span>
-            <ChevronsLeft />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            className="size-8"
-            onClick={() => {
-              onPageChangeStart?.();
-              table.previousPage();
-            }}
-            disabled={!table.getCanPreviousPage()}
-          >
-            <span className="sr-only">Go to previous page</span>
-            <ChevronLeft />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            className="size-8"
-            onClick={() => {
-              onPageChangeStart?.();
-              table.nextPage();
-            }}
-            disabled={!table.getCanNextPage()}
-          >
-            <span className="sr-only">Go to next page</span>
-            <ChevronRight />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            className="hidden size-8 lg:flex"
-            onClick={() => {
-              onPageChangeStart?.();
-              table.setPageIndex(table.getPageCount() - 1);
-            }}
-            disabled={!table.getCanNextPage()}
-          >
-            <span className="sr-only">Go to last page</span>
-            <ChevronsRight />
-          </Button>
-        </div>
+        <Pagination className="mx-0 w-auto">
+          <PaginationContent className="gap-2">
+            <PaginationItem className="hidden lg:list-item">
+              <PaginationLink
+                className="size-8"
+                onClick={() => {
+                  onPageChangeStart?.();
+                  table.setPageIndex(0);
+                }}
+                disabled={!table.getCanPreviousPage()}
+              >
+                <span className="sr-only">Go to first page</span>
+                <ChevronsLeft />
+              </PaginationLink>
+            </PaginationItem>
+            <PaginationItem>
+              <PaginationPrevious
+                className="size-8"
+                onClick={() => {
+                  onPageChangeStart?.();
+                  table.previousPage();
+                }}
+                disabled={!table.getCanPreviousPage()}
+              />
+            </PaginationItem>
+            <PaginationItem>
+              <PaginationNext
+                className="size-8"
+                onClick={() => {
+                  onPageChangeStart?.();
+                  table.nextPage();
+                }}
+                disabled={!table.getCanNextPage()}
+              />
+            </PaginationItem>
+            <PaginationItem className="hidden lg:list-item">
+              <PaginationLink
+                className="size-8"
+                onClick={() => {
+                  onPageChangeStart?.();
+                  table.setPageIndex(table.getPageCount() - 1);
+                }}
+                disabled={!table.getCanNextPage()}
+              >
+                <span className="sr-only">Go to last page</span>
+                <ChevronsRight />
+              </PaginationLink>
+            </PaginationItem>
+          </PaginationContent>
+        </Pagination>
       </div>
     </div>
   );
@@ -627,67 +632,55 @@ export function DataTablePaginationAll<TData extends RowData>({
       </div>
       <div className="flex items-center gap-6 lg:gap-8">
         {/* Pagination Numbers */}
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outline"
-            size="icon"
-            className=""
-            onClick={() => {
-              onPageChangeStart?.();
-              table.previousPage();
-            }}
-            disabled={!table.getCanPreviousPage()}
-          >
-            <ChevronLeft />
-          </Button>
+        <Pagination className="mx-0 w-auto">
+          <PaginationContent className="gap-2">
+            <PaginationItem>
+              <PaginationPrevious
+                onClick={() => {
+                  onPageChangeStart?.();
+                  table.previousPage();
+                }}
+                disabled={!table.getCanPreviousPage()}
+              />
+            </PaginationItem>
 
-          {pageNumbers.map((page, index) => (
-            <React.Fragment key={index}>
-              {page === "..." ? (
-                <Button
-                  variant="outline"
-                  size="icon"
-                  className=""
-                // onClick={() => {}}
-                // disabled
-                >
-                  {/* <span className="px-2 text-sm text-muted-foreground">...</span> */}
-                  <Ellipsis />
-                </Button>
-              ) : (
-                <Button
-                  variant={currentPage === page ? "default" : "outline"}
-                  size="icon"
-                  className=""
-                  onClick={
-                    currentPage === page
-                      ? undefined
-                      : () => {
-                        onPageChangeStart?.();
-                        table.setPageIndex((page as number) - 1);
+            {pageNumbers.map((page, index) => (
+              <React.Fragment key={index}>
+                {page === "..." ? (
+                  <PaginationItem>
+                    <PaginationEllipsis />
+                  </PaginationItem>
+                ) : (
+                  <PaginationItem>
+                    <PaginationLink
+                      isActive={currentPage === page}
+                      onClick={
+                        currentPage === page
+                          ? undefined
+                          : () => {
+                            onPageChangeStart?.();
+                            table.setPageIndex((page as number) - 1);
+                          }
                       }
-                  }
-                  aria-current={currentPage === page ? "page" : undefined}
-                >
-                  <span className="">{page}</span>
-                </Button>
-              )}
-            </React.Fragment>
-          ))}
+                    >
+                      {page}
+                    </PaginationLink>
+                  </PaginationItem>
+                )}
+              </React.Fragment>
+            ))}
 
-          <Button
-            variant="outline"
-            size="icon"
-            className=""
-            onClick={() => {
-              onPageChangeStart?.();
-              table.nextPage();
-            }}
-            disabled={!table.getCanNextPage()}
-          >
-            <ChevronRight />
-          </Button>
-        </div>
+            <PaginationItem>
+              <PaginationNext
+                onClick={() => {
+                  onPageChangeStart?.();
+                  table.nextPage();
+                }}
+                disabled={!table.getCanNextPage()}
+              />
+            </PaginationItem>
+          </PaginationContent>
+        </Pagination>
       </div>
     </div>
   );
@@ -749,63 +742,54 @@ export function DataTablePagination<TData extends RowData>({
           <span className="font-bold text-primary">{selectedRows}</span> rows.
         </div>
       </div>
-      <div className="flex items-center gap-2">
-        <Button
-          variant="outline"
-          size="icon"
-          onClick={() => {
-            onPageChangeStart?.();
-            table.previousPage();
-          }}
-          disabled={!table.getCanPreviousPage()}
-          aria-label="Go to previous page"
-        >
-          <ChevronLeft />
-        </Button>
-        {pageNumbers.map((page) =>
-          typeof page === "number" ? (
-            <Button
-              key={page}
-              variant={currentPage === page ? "default" : "outline"}
-              size="icon"
-              onClick={
-                currentPage === page
-                  ? undefined
-                  : () => {
-                    onPageChangeStart?.();
-                    table.setPageIndex(page - 1);
+      <Pagination className="mx-0 w-auto">
+        <PaginationContent className="gap-2">
+          <PaginationItem>
+            <PaginationPrevious
+              onClick={() => {
+                onPageChangeStart?.();
+                table.previousPage();
+              }}
+              disabled={!table.getCanPreviousPage()}
+              aria-label="Go to previous page"
+            />
+          </PaginationItem>
+          {pageNumbers.map((page) =>
+            typeof page === "number" ? (
+              <PaginationItem key={page}>
+                <PaginationLink
+                  isActive={currentPage === page}
+                  onClick={
+                    currentPage === page
+                      ? undefined
+                      : () => {
+                        onPageChangeStart?.();
+                        table.setPageIndex(page - 1);
+                      }
                   }
-              }
-              aria-label={`Go to page ${page}`}
-              aria-current={currentPage === page ? "page" : undefined}
-            >
-              {page}
-            </Button>
-          ) : (
-            <Button
-              key={page}
-              className=""
-              variant="outline"
-              size="icon"
-            // aria-hidden="true"
-            >
-              <Ellipsis className="size-4" />
-            </Button>
-          ),
-        )}
-        <Button
-          variant="outline"
-          size="icon"
-          onClick={() => {
-            onPageChangeStart?.();
-            table.nextPage();
-          }}
-          disabled={!table.getCanNextPage()}
-          aria-label="Go to next page"
-        >
-          <ChevronRight />
-        </Button>
-      </div>
+                  aria-label={`Go to page ${page}`}
+                >
+                  {page}
+                </PaginationLink>
+              </PaginationItem>
+            ) : (
+              <PaginationItem key={page}>
+                <PaginationEllipsis />
+              </PaginationItem>
+            ),
+          )}
+          <PaginationItem>
+            <PaginationNext
+              onClick={() => {
+                onPageChangeStart?.();
+                table.nextPage();
+              }}
+              disabled={!table.getCanNextPage()}
+              aria-label="Go to next page"
+            />
+          </PaginationItem>
+        </PaginationContent>
+      </Pagination>
     </div>
   );
 }

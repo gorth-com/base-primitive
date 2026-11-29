@@ -1,6 +1,6 @@
 {
   "name": "@gorth-com/primitive",
-  "version": "0.0.0-alpha.12",
+  "version": "0.0.0-beta.1",
   "description": "React UI components, Tailwind CSS themes, layouts, hooks, and TanStack integrations for the gorth-io ecosystem.",
   "type": "module",
   "author": "Gorthenburg",
@@ -15,11 +15,12 @@
   ],
   "repository": {
     "type": "git",
+    "tag": "beta",
     "url": "git+https://github.com/gorth-com/base-primitive.git"
   },
   "publishConfig": {
     "access": "public",
-    "tag": "alpha",
+    "tag": "beta",
     "registry": "https://registry.npmjs.org"
   },
   "main": "./dist/index.js",
@@ -180,7 +181,7 @@
     "@shadcn/react": "^0.3.1",
     "@tanstack/ai": "^1.8.0",
     "@tanstack/ai-react": "^1.1.1",
-    "@tanstack/react-form": "^1.33.5",
+    "@tanstack/react-form": "^1.33.6",
     "@tanstack/react-query": "^5.108.4",
     "@tanstack/react-ranger": "^0.0.5",
     "@tanstack/react-router": "^1.170.46",
@@ -196,7 +197,7 @@
     "embla-carousel-react": "^8.6.0",
     "framer-motion": "^14.14.0",
     "input-otp": "^1.5.0",
-    "lucide-react": "^1.79.0",
+    "lucide-react": "^1.83.0",
     "media-chrome": "^4.19.5",
     "motion": "^14.14.0",
     "react-day-picker": "^10.0.2",
@@ -204,11 +205,11 @@
     "react-fast-marquee": "^1.6.5",
     "react-image-crop": "^11.1.2",
     "react-medium-image-zoom": "^5.4.9",
-    "react-resizable-panels": "^4.24.1",
+    "react-resizable-panels": "^4.27.0",
     "react-svg-credit-card-payment-icons": "^6.0.4",
     "react-use-measure": "^2.1.7",
     "recharts": "3.8.0",
-    "shadcn": "^4.23.0",
+    "shadcn": "^4.23.1",
     "shiki": "^4.6.0",
     "simplex-noise": "^4.0.3",
     "sonner": "^2.0.8",
@@ -220,8 +221,8 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
     "next-themes": "0.4.6",
@@ -230,7 +231,7 @@
     "tailwindcss": "^4.3.5",
     "tsdown": "^0.23.7",
     "typescript": "^5.9.3",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "next": "^16.4.6",
