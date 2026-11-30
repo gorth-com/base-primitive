@@ -100,81 +100,53 @@ bun run build
 bun run dev
 ```
 
-## Caller and fetcher
+## HTTP caller and query fetcher
 
-HTTP helpers support application-owned clients, authentication retry policies,
-and notifications without reading application environment variables.
+`@gorth-com/primitive/utils/caller` provides a React-free Better Fetch transport
+for the browser and server. `caller` returns parsed data and throws
+`BetterFetchError` on unsuccessful HTTP responses. `callResponse` returns the
+upstream Web Response, including status and headers, without consuming its body.
+Use `query` for query strings and `maxResponseBytes` for streamed size limits.
+Use `responseType: "array-buffer"` for binary buffers or `"content-type"` for
+Better Fetch content detection. Public HTTP and query types live in `utils/interface`.
+The app supplies the destination, credentials and redirect policy.
 
-### Browser and Electron renderer
+```ts
+import { callResponse } from "@gorth-com/primitive/utils/caller";
+
+export function GET() {
+  return callResponse({
+    url: "https://upstream.example/user",
+    method: "GET",
+    redirect: "manual",
+    cache: "no-store",
+  });
+}
+```
+
+`@gorth-com/primitive/utils/fetcher` uses that transport with TanStack Query,
+app-owned session retry, schema parsing and toast notifications.
 
 ```tsx
 "use client";
 
-import { createCaller } from "@gorth-com/primitive/utils/caller";
+import { createFetcher } from "@gorth-com/primitive/utils/fetcher";
 
-export const { caller, http, createQueryService, createMutationService } =
-  createCaller({
-    // Optional: inject the app's existing refresh coordinator. The package
-    // does not read environment variables, configure SSO or store tokens.
-    // withAuthRetry,
-    // Electron: defaults: { adapter: "xhr" },
-  });
+export const { fetcher, http, createQuery, createMutation } =
+  createFetcher();
 
-export const useUser = createQueryService<{ name: string }, void>({
+export const useUser = createQuery<{ name: string }, void>({
   queryKey: ["user"],
   query: { url: "/user" },
 });
 ```
 
-Wrap query hooks in `QueryClientProvider` from
-`@gorth-com/primitive/cores/tanstack/query`. Mount `Toaster` from
-`@gorth-com/primitive/custom/toast` for default notifications, or pass `notify`
-to integrate an app's own toaster. A no-op `notify` disables notifications.
-
-- `caller`, `http`, `useCallerQuery`, `useCallerMutation`,
-  `createQueryService`, `createMutationService`, `useQuery` and `useMutation`
-  retain the app utility API. `useQuery`/`useMutation` are definition helpers,
-  not the TanStack hooks.
-- Optional `schema` accepts Zod 3/4's `parseAsync` contract. Import Zod from
-  the app's existing dependency; Primitive does not depend on Structure.
-- Defaults are same-origin requests with credentials. Each `createCaller`
-  has its own Axios client, configuration and auth/notification adapters.
-- `client` reuses an app-owned Axios instance; `defaults` configures a newly
-  created instance. Request options override those defaults. `baseURL: null`
-  clears a configured base URL for a same-origin request.
-- `withAuthRetry(request, getStatus, enabled)` is app-owned. By default there
-  is **no automatic refresh/retry**. With an adapter, `auth: false` and
-  `/auth` requests pass `enabled: false`; `isAuthRequest` customizes that policy.
-  The app must honor this flag and restrict retries to its intended origins.
-- For Electron, explicitly use `defaults: { adapter: "xhr" }` to keep the
-  Chromium networking path, even when cache/fetch-style options are supplied.
-- `caller` and `http` can also be imported directly for unconfigured,
-  same-origin usage. Avoid putting per-user secrets into shared defaults.
-
-### Server / Next.js Route Handler
-
-```ts
-import { fetcher, toWebResponse } from "@gorth-com/primitive/utils/fetcher";
-
-export async function GET() {
-  const response = await fetcher({
-    url: "https://upstream.example/user",
-    method: "GET",
-    redirect: "manual",
-    validateStatus: () => true,
-  });
-  return toWebResponse(response);
-}
-```
-
-Fetcher uses Axios and has no React, toast, Next.js or authentication imports.
-Apps supply upstream URLs, credentials and authorization headers. Axios
-rejects non-2xx responses by default; use `validateStatus` when forwarding
-upstream errors or redirects. `toWebResponse` preserves status, headers and
-binary data, with empty bodies for 204/205/304. This utility is for buffered
-payloads, not Node streams. `redirect: "manual"`/`"error"` disable Node Axios
-redirect following; browser transports follow their browser redirect rules.
-Axios cache headers are not Next.js Data Cache or revalidation support.
+Use `QueryClientProvider` from `@gorth-com/primitive/cores/tanstack/query`.
+Mount `Toaster` or inject `notify`. Browser queries default to same-origin
+credentials. To customize transport, supply `defaults.customFetchImpl` or
+inject a `client` implementing the `callResponse` signature. A
+`responseHandler` callback receives the native Web Response. To customize session
+refresh, inject `withAuthRetry` and honor its `enabled` argument.
 
 ### Verification
 

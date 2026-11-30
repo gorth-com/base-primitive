@@ -4,11 +4,11 @@
 
 // import { z } from "zod"
 // import {
-//   createMutationService,
-//   createQueryService,
+//   createMutation,
+//   createQuery,
 //   useMutation,
 //   useQuery,
-// } from "@/utils/caller"
+// } from "@/utils/fetcher"
 
 // export interface Post {
 //   id: string
@@ -49,10 +49,9 @@
 //     method: "GET",
 //     cache: "no-store",
 //     credentials: "include",
-//     responseHandler: "json",
+//     responseType: "json",
 //     schema: postSchema,
 //     timeout: 10_000,
-//     validateStatus: (status) => status >= 200 && status < 300,
 //   }),
 //   queryOptions: {
 //     retry: false,
@@ -107,8 +106,8 @@
 //   invalidates: [postQueryKey],
 // })
 
-// export const useGetPostByIdQuery = createQueryService(getPostByIdService)
-// export const useCreatePostMutation = createMutationService(createPostService)
-// export const useUpdatePostMutation = createMutationService(updatePostService)
-// export const usePatchPostMutation = createMutationService(patchPostService)
-// export const useDeletePostMutation = createMutationService(deletePostService)
+// export const useGetPostByIdQuery = createQuery(getPostByIdService)
+// export const useCreatePostMutation = createMutation(createPostService)
+// export const useUpdatePostMutation = createMutation(updatePostService)
+// export const usePatchPostMutation = createMutation(patchPostService)
+// export const useDeletePostMutation = createMutation(deletePostService)

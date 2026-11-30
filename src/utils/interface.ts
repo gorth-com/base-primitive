@@ -1,3 +1,17 @@
+import type {
+  BetterFetchOption,
+  ResponseType,
+  StandardSchemaV1,
+} from "@better-fetch/fetch";
+import type {
+  QueryKey,
+  UseMutationOptions,
+  UseMutationResult,
+  UseQueryOptions,
+} from "@/cores/tanstack/query";
+import type { callResponse } from "@/utils/caller";
+import type { FetcherError } from "@/utils/fetcher";
+
 import React, {
   ComponentProps,
   ComponentType,
@@ -164,15 +178,15 @@ export interface HeaderProps {
   user: UserProps;
   auth: AuthSidebarProps;
   nav: NavDropdown;
-  mode?: "navbar" | "dashboard"
+  mode?: "navbar" | "dashboard";
 }
 
 export interface FooterProps {
-  top?: ReactNode
-  middle?: ReactNode
-  bottom?: ReactNode
-  nav: NavDropdown
-  mode?: "navbar" | "dashboard"
+  top?: ReactNode;
+  middle?: ReactNode;
+  bottom?: ReactNode;
+  nav: NavDropdown;
+  mode?: "navbar" | "dashboard";
 }
 
 // ============================================================================
@@ -605,3 +619,190 @@ export interface DataTableFacetedFilterProps {
 //   data?: TData
 //   message?: string
 // }
+
+// HTTP transport and query contracts
+
+export type CallerResponseType =
+  ResponseType | "array-buffer" | "stream" | "content-type";
+
+export interface CallerOptions<Body = unknown, Query = Record<string, unknown>>
+  extends
+    Omit<RequestInit, "body" | "method" | "signal">,
+    Pick<
+      BetterFetchOption<Body>,
+      "body" | "customFetchImpl" | "method" | "signal" | "timeout"
+    > {
+  url: string | URL;
+  baseURL?: string | null;
+  query?: Query;
+  maxResponseBytes?: number;
+  next?: { revalidate?: number | false; tags?: string[] };
+  priority?: "high" | "low" | "auto";
+}
+
+export type FetcherResponseHandler<TData> = (
+  response: Response,
+) => TData | Promise<TData>;
+
+export interface FetcherToastOptions<TData> {
+  success?: string | ((data: TData) => string);
+  error?: string | ((error: FetcherError) => string);
+}
+
+export interface FetcherErrorOptions extends ErrorOptions {
+  status?: number;
+  code?: string;
+  details?: unknown;
+}
+
+export interface FetcherRequestOptions<
+  TBody = unknown,
+  TParams = Record<string, unknown>,
+  TData = unknown,
+> extends Omit<CallerOptions<TBody, TParams>, "url"> {
+  url: string;
+  auth?: boolean;
+  unwrapData?: boolean;
+  schema?: FetcherSchema<TData>;
+  toast?: boolean | FetcherToastOptions<TData>;
+  onSuccess?: (data: TData) => void | Promise<void>;
+  onError?: (error: FetcherError) => void | Promise<void>;
+  responseType?: CallerResponseType;
+  responseHandler?: FetcherResponseHandler<TData>;
+}
+
+export type FetcherQueryHookOptions<
+  TData,
+  TError = FetcherError,
+  TSelected = TData,
+  TQueryKey extends QueryKey = QueryKey,
+> = Omit<
+  UseQueryOptions<TData, TError, TSelected, TQueryKey>,
+  "queryKey" | "queryFn"
+>;
+
+export type FetcherMutationHookOptions<
+  TData,
+  TVariables = void,
+  TError = FetcherError,
+  TContext = unknown,
+> = Omit<UseMutationOptions<TData, TError, TVariables, TContext>, "mutationFn">;
+
+export interface FetcherQueryOptions<
+  TData,
+  TError = FetcherError,
+  TSelected = TData,
+  TQueryKey extends QueryKey = QueryKey,
+  TBody = unknown,
+  TParams = Record<string, unknown>,
+>
+  extends
+    FetcherRequestOptions<TBody, TParams, TData>,
+    Pick<UseQueryOptions<TData, TError, TSelected, TQueryKey>, "queryKey"> {
+  queryOptions?: FetcherQueryHookOptions<TData, TError, TSelected, TQueryKey>;
+}
+
+export interface FetcherMutationOptions<
+  TData,
+  TVariables = void,
+  TError = FetcherError,
+  TContext = unknown,
+  TBody = unknown,
+  TParams = Record<string, unknown>,
+> extends FetcherRequestOptions<TBody, TParams, TData> {
+  mutationOptions?: FetcherMutationHookOptions<
+    TData,
+    TVariables,
+    TError,
+    TContext
+  >;
+  mapVariables?: (
+    variables: TVariables,
+    request: FetcherRequestOptions<TBody, TParams, TData>,
+  ) => FetcherRequestOptions<TBody, TParams, TData>;
+}
+
+export interface FetcherQueryDefinition<
+  TData,
+  TArg,
+  TError = FetcherError,
+  TSelected = TData,
+  TQueryKey extends QueryKey = QueryKey,
+  TBody = unknown,
+  TParams = Record<string, unknown>,
+> {
+  queryKey: TQueryKey | ((arg: TArg) => TQueryKey);
+  query:
+    | FetcherRequestOptions<TBody, TParams, TData>
+    | ((arg: TArg) => FetcherRequestOptions<TBody, TParams, TData>);
+  queryOptions?:
+    | FetcherQueryHookOptions<TData, TError, TSelected, TQueryKey>
+    | ((
+        arg: TArg,
+      ) => FetcherQueryHookOptions<TData, TError, TSelected, TQueryKey>);
+}
+
+export interface FetcherMutationDefinition<
+  TData,
+  TVariables,
+  TError = FetcherError,
+  TContext = unknown,
+  TBody = unknown,
+  TParams = Record<string, unknown>,
+> {
+  query:
+    | FetcherRequestOptions<TBody, TParams, TData>
+    | ((variables: TVariables) => FetcherRequestOptions<TBody, TParams, TData>);
+  mutationOptions?: FetcherMutationHookOptions<
+    TData,
+    TVariables,
+    TError,
+    TContext
+  >;
+  invalidates?:
+    | readonly QueryKey[]
+    | ((data: TData, variables: TVariables) => readonly QueryKey[]);
+}
+
+export interface FetcherMutationPromise<TData> {
+  unwrap: () => ReturnType<UseMutationResult<TData>["mutateAsync"]>;
+}
+
+export type FetcherMutationTrigger<TData, TVariables> = (
+  variables: TVariables,
+) => FetcherMutationPromise<TData>;
+
+export type FetcherMutationResult<TData, TError, TVariables, TContext> =
+  UseMutationResult<TData, TError, TVariables, TContext> & {
+    isLoading: boolean;
+    isUninitialized: boolean;
+  };
+
+export type FetcherMutationTuple<TData, TError, TVariables, TContext> =
+  readonly [
+    FetcherMutationTrigger<TData, TVariables>,
+    FetcherMutationResult<TData, TError, TVariables, TContext>,
+  ];
+
+export type FetcherSchema<TData> =
+  | StandardSchemaV1<unknown, TData>
+  | { parseAsync(input: unknown): Promise<TData> };
+
+export interface FetcherNotification {
+  type: "success" | "error";
+  description: string;
+}
+
+export interface FetcherConfiguration {
+  client?: typeof callResponse;
+  defaults?: Omit<CallerOptions, "url" | "body" | "query">;
+  /** App-owned refresh coordination. No retry or SSO configuration is implicit. */
+  withAuthRetry?: <T>(
+    request: () => Promise<T>,
+    getStatus: (error: unknown) => number | undefined,
+    enabled: boolean,
+  ) => Promise<T>;
+  isAuthRequest?: (request: { url: string; method: string }) => boolean;
+  /** Defaults to Primitive's custom toast manager. Pass a no-op to disable notifications. */
+  notify?: (notification: FetcherNotification) => void;
+}

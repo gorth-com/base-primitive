@@ -12,6 +12,7 @@ import {
 } from "@bprogress/next";
 import { ProgressProvider as ActionProgressProvider } from "@/hooks/use-progress";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { DragDropProvider } from "@dnd-kit/react";
 import { ThemeProvider } from "@/providers/theme";
 import { FontProvider } from "@/providers/font";
 import {
@@ -103,7 +104,9 @@ export function ApplicationProvider({
                 </Suspense>
                 <Toaster>
                   <ActionProgressProvider>
-                    <TooltipProvider>{children}</TooltipProvider>
+                    <TooltipProvider>
+                      <DragDropProvider>{children}</DragDropProvider>
+                    </TooltipProvider>
                   </ActionProgressProvider>
                 </Toaster>
               </ProgressProvider>

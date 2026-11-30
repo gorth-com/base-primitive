@@ -40,6 +40,7 @@ vi.mock("@/providers/layout", () => ({
 
 import { ApplicationProvider } from "@/providers/application";
 import { useProgress, type ProgressValue } from "@/hooks/use-progress";
+import { useDragDropManager } from "@/cores/dnd-kit/react";
 
 function renderApplication() {
   let progress!: ProgressValue;
@@ -54,6 +55,16 @@ function renderApplication() {
 }
 
 beforeEach(() => vi.clearAllMocks());
+
+it("supplies the modern drag-and-drop manager to consumers of the core entry", () => {
+  function Consumer() {
+    return createElement("span", null, useDragDropManager() ? "ready" : "missing");
+  }
+
+  expect(renderToStaticMarkup(createElement(ApplicationProvider, null, createElement(Consumer)))).toContain(
+    "<span>ready</span>",
+  );
+});
 
 it("supplies the action hook through ApplicationProvider without an app-owned wrapper", async () => {
   const { progress, html } = renderApplication();
