@@ -1,6 +1,6 @@
 import type {
   BetterFetchOption,
-  ResponseType,
+  ResponseType as BetterFetchResponseType,
   StandardSchemaV1,
 } from "@better-fetch/fetch";
 import type {
@@ -9,7 +9,7 @@ import type {
   UseMutationResult,
   UseQueryOptions,
 } from "@/cores/tanstack/query";
-import type { callResponse } from "@/utils/caller";
+import type { transport } from "@/utils/transport";
 import type { FetcherError } from "@/utils/fetcher";
 
 import React, {
@@ -622,15 +622,18 @@ export interface DataTableFacetedFilterProps {
 
 // HTTP transport and query contracts
 
-export type CallerResponseType =
-  ResponseType | "array-buffer" | "stream" | "content-type";
+export type ResponseType =
+  BetterFetchResponseType | "array-buffer" | "stream" | "content-type";
 
-export interface CallerOptions<Body = unknown, Query = Record<string, unknown>>
+/** @deprecated Use ResponseType. */
+export type CallerResponseType = ResponseType;
+
+export interface TransportOptions<Body = unknown, Query = Record<string, unknown>>
   extends
-    Omit<RequestInit, "body" | "method" | "signal">,
+    Omit<RequestInit, "body">,
     Pick<
       BetterFetchOption<Body>,
-      "body" | "customFetchImpl" | "method" | "signal" | "timeout"
+      "body" | "customFetchImpl" | "duplex" | "timeout"
     > {
   url: string | URL;
   baseURL?: string | null;
@@ -639,6 +642,10 @@ export interface CallerOptions<Body = unknown, Query = Record<string, unknown>>
   next?: { revalidate?: number | false; tags?: string[] };
   priority?: "high" | "low" | "auto";
 }
+
+/** Options for the public caller. */
+export interface CallerOptions<Body = unknown, Query = Record<string, unknown>>
+  extends TransportOptions<Body, Query> {}
 
 export type FetcherResponseHandler<TData> = (
   response: Response,
@@ -667,7 +674,7 @@ export interface FetcherRequestOptions<
   toast?: boolean | FetcherToastOptions<TData>;
   onSuccess?: (data: TData) => void | Promise<void>;
   onError?: (error: FetcherError) => void | Promise<void>;
-  responseType?: CallerResponseType;
+  responseType?: ResponseType;
   responseHandler?: FetcherResponseHandler<TData>;
 }
 
@@ -794,7 +801,7 @@ export interface FetcherNotification {
 }
 
 export interface FetcherConfiguration {
-  client?: typeof callResponse;
+  client?: typeof transport;
   defaults?: Omit<CallerOptions, "url" | "body" | "query">;
   /** App-owned refresh coordination. No retry or SSO configuration is implicit. */
   withAuthRetry?: <T>(

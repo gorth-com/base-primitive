@@ -104,7 +104,7 @@ bun run dev
 
 `@gorth-com/primitive/utils/caller` provides a React-free Better Fetch transport
 for the browser and server. `caller` returns parsed data and throws
-`BetterFetchError` on unsuccessful HTTP responses. `callResponse` returns the
+`BetterFetchError` on unsuccessful HTTP responses. `transport` returns the
 upstream Web Response, including status and headers, without consuming its body.
 Use `query` for query strings and `maxResponseBytes` for streamed size limits.
 Use `responseType: "array-buffer"` for binary buffers or `"content-type"` for
@@ -112,10 +112,10 @@ Better Fetch content detection. Public HTTP and query types live in `utils/inter
 The app supplies the destination, credentials and redirect policy.
 
 ```ts
-import { callResponse } from "@gorth-com/primitive/utils/caller";
+import { transport } from "@gorth-com/primitive/utils/transport";
 
 export function GET() {
-  return callResponse({
+  return transport({
     url: "https://upstream.example/user",
     method: "GET",
     redirect: "manual",
@@ -144,7 +144,7 @@ export const useUser = createQuery<{ name: string }, void>({
 Use `QueryClientProvider` from `@gorth-com/primitive/cores/tanstack/query`.
 Mount `Toaster` or inject `notify`. Browser queries default to same-origin
 credentials. To customize transport, supply `defaults.customFetchImpl` or
-inject a `client` implementing the `callResponse` signature. A
+inject a `client` implementing the `transport` signature. A
 `responseHandler` callback receives the native Web Response. To customize session
 refresh, inject `withAuthRetry` and honor its `enabled` argument.
 

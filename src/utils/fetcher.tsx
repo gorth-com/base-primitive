@@ -2,14 +2,14 @@
 
 import { useCallback } from "react";
 import { BetterFetchError, parseStandardSchema } from "@better-fetch/fetch";
-import { callResponse, requireOkResponse } from "@/utils/caller";
+import { transport, requireOkResponse } from "@/utils/transport";
 import {
   getErrorCode,
   getErrorMessage,
   isAuthenticationRequest,
   readResponseBody,
   resolveToastMessage,
-  unwrapResponse,
+  unwrapResponseData,
 } from "@/utils/formatter";
 import type {
   FetcherConfiguration,
@@ -151,7 +151,7 @@ function notifyError<TData>(
 
 /** Create isolated HTTP clients and hooks; configuration is never stored globally. */
 export function createFetcher(settings: FetcherConfiguration = {}) {
-  const transport = settings.client ?? callResponse;
+  const sendRequest = settings.client ?? transport;
   const withAuthRetry =
     settings.withAuthRetry ?? (<T,>(request: () => Promise<T>) => request());
   const isAuthRequest = settings.isAuthRequest ?? isAuthenticationRequest;
@@ -193,7 +193,7 @@ export function createFetcher(settings: FetcherConfiguration = {}) {
     );
 
     const request = async () => {
-      const response = await transport<TBody, TParams>({
+      const response = await sendRequest<TBody, TParams>({
         ...settings.defaults,
         ...config,
         baseURL: baseURL === undefined ? settings.defaults?.baseURL : baseURL,
@@ -227,10 +227,10 @@ export function createFetcher(settings: FetcherConfiguration = {}) {
 
       const responseData = responseHandler
         ? await responseHandler(response)
-        : (unwrapResponse(
+        : unwrapResponseData<TData>(
             await readResponseBody(response, responseType),
             unwrapData,
-          ) as TData);
+          );
       const data = schema
         ? await ("~standard" in schema
             ? parseStandardSchema(schema, responseData)

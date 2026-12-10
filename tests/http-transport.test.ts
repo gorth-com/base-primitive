@@ -1,7 +1,10 @@
+import assert from "node:assert/strict";
 import { BetterFetchError } from "@better-fetch/fetch";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
-import { caller, callResponse } from "@/utils/caller";
+import { caller } from "@/utils/caller";
+import { readResponseBody } from "@/utils/formatter";
+import { transport } from "@/utils/transport";
 import {
   createFetcher,
   createMutation,
@@ -36,7 +39,7 @@ describe("Better Fetch transport", () => {
       status: 307,
       headers: { location: "/new", "set-cookie": "session=example" },
     });
-    const response = await callResponse({
+    const response = await transport({
       url: "/items",
       baseURL: "https://example.test/internal",
       query: { tags: ["one", "two"], missing: null },
@@ -72,7 +75,7 @@ describe("Better Fetch transport", () => {
 
   it("passes an already encoded signed URL through unchanged", async () => {
     const url = "https://example.test/a%2Fb?key=a%2fb&name=a+b";
-    await callResponse({
+    await transport({
       url,
       async customFetchImpl(input) {
         expect(String(input)).toBe(url);
@@ -84,7 +87,7 @@ describe("Better Fetch transport", () => {
   it("rejects unsupported URLs before calling the transport", async () => {
     const customFetchImpl = vi.fn();
     for (const url of ["file:///tmp/file", "https://user@example.test/file"]) {
-      await expect(callResponse({ url, customFetchImpl })).rejects.toThrow();
+      await expect(transport({ url, customFetchImpl })).rejects.toThrow();
     }
     expect(customFetchImpl).not.toHaveBeenCalled();
   });
@@ -190,4 +193,99 @@ describe("Better Fetch transport", () => {
     ).resolves.toEqual({ name: "Gorth" });
     expect(calls).toBe(2);
   });
+});
+
+it("aborts before calling fetch", async () => {
+  const controller = new AbortController();
+  const reason = new Error("cancelled");
+  const options = {
+    url: "https://example.test/file",
+    signal: controller.signal,
+    timeout: 1000,
+    async customFetchImpl() {
+      assert.fail("fetch called for an aborted request");
+    },
+  };
+  const request = transport(options);
+  controller.abort(reason);
+  await assert.rejects(request, (error) => error === reason);
+  await assert.rejects(transport(options), (error) => error === reason);
+});
+
+it("rejects invalid response byte limits before calling fetch", async () => {
+  for (const maxResponseBytes of [-1, 0.5, NaN, Infinity, 2 ** 53]) {
+    await assert.rejects(
+      transport({
+        url: "https://example.test/file",
+        maxResponseBytes,
+        async customFetchImpl() {
+          assert.fail("fetch called for an invalid response byte limit");
+        },
+      }),
+      { name: "RangeError", message: "maxResponseBytes must be a non-negative safe integer" },
+    );
+  }
+
+  const response = await transport({
+    url: "https://example.test/file",
+    maxResponseBytes: 0,
+    customFetchImpl: async () => new Response(null, { status: 204 }),
+  });
+  assert.equal(response.status, 204);
+});
+
+it("forwards a readable request body without serializing it", async () => {
+  const body = new ReadableStream<Uint8Array>({
+    start(controller) {
+      controller.enqueue(Uint8Array.of(0, 255, 1));
+      controller.close();
+    },
+  });
+  const response = await transport({
+    url: "https://example.test/file",
+    body,
+    async customFetchImpl(input, init) {
+      assert.equal(init?.body, body);
+      assert.equal(init?.method, "POST");
+      const request = new Request(input, init);
+      assert.deepEqual(new Uint8Array(await request.arrayBuffer()), Uint8Array.of(0, 255, 1));
+      return new Response(null, { status: 202 });
+    },
+  });
+  assert.equal(response.status, 202);
+});
+
+it("keeps the absolute URL and preserves repeated query keys", async () => {
+  await transport({
+    url: new URL("https://service.test/file?tag=first&tag=second"),
+    baseURL: "https://configured.test/api",
+    query: { tag: "third", filter: ["one", "two"] },
+    async customFetchImpl(input) {
+      const url = new URL(String(input));
+      assert.equal(url.origin + url.pathname, "https://service.test/file");
+      assert.deepEqual(url.searchParams.getAll("tag"), ["first", "second", "third"]);
+      assert.deepEqual(url.searchParams.getAll("filter[]"), ["one", "two"]);
+      return new Response(null, { status: 204 });
+    },
+  });
+
+  await assert.rejects(
+    transport({
+      url: "https://service.test/file",
+      baseURL: "file:///tmp/invalid-base",
+      async customFetchImpl() {
+        assert.fail("fetch called with an invalid base URL");
+      },
+    }),
+    { name: "ZodError" },
+  );
+});
+
+it("reads a response according to its selected body type", async () => {
+  assert.deepEqual(await readResponseBody(Response.json({ ready: true }), "content-type"), { ready: true });
+  assert.equal(await readResponseBody(new Response("0123"), "text"), "0123");
+  const response = new Response("stream");
+  assert.equal(await readResponseBody(response, "stream"), response.body);
+  assert.equal(response.bodyUsed, false);
+  assert.equal(await readResponseBody(new Response(null, { status: 204 }), "json"), null);
 });

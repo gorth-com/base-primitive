@@ -83,6 +83,7 @@ import { Badge } from "@/components/custom/badge";
 import { Input } from "@/components/ui/input";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@/components/custom/tabs";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "cn";
@@ -1278,6 +1279,24 @@ export function DataTableAll<TData extends RowData>({
   );
 }
 
+export function DataTableLoading({
+  rowCount,
+  columnCount,
+}: {
+  rowCount: number;
+  columnCount: number;
+}) {
+  return Array.from({ length: rowCount }, (_, rowIndex) => (
+    <TableRow key={rowIndex} aria-hidden="true">
+      {Array.from({ length: columnCount }, (_, columnIndex) => (
+        <TableCell key={columnIndex} className="h-14">
+          <Skeleton className="h-4 w-full max-w-36" />
+        </TableCell>
+      ))}
+    </TableRow>
+  ));
+}
+
 export function DataTable<TData extends RowData>({
   columns,
   data,
@@ -1302,7 +1321,7 @@ export function DataTable<TData extends RowData>({
   enableRowSelection = true,
   emptyMessage = "No data available.",
   loading = false,
-  loadingMessage = "Loading...",
+  loadingMessage,
   onRowClick,
   onReload,
   onDownload,
@@ -1360,6 +1379,9 @@ export function DataTable<TData extends RowData>({
     onColumnFiltersChange?.([]);
     resetPage();
   };
+
+  const rows = table.getRowModel().rows;
+  const columnCount = table.getVisibleLeafColumns().length;
 
   return (
     <Card className="gap-0 p-0" aria-busy={loading}>
@@ -1451,17 +1473,22 @@ export function DataTable<TData extends RowData>({
             ))}
           </TableHeader>
           <TableBody>
-            {loading && data.length === 0 ? (
+            {loading && loadingMessage === undefined ? (
+              <DataTableLoading
+                rowCount={rows.length || pagination.pageSize}
+                columnCount={columnCount}
+              />
+            ) : loading && data.length === 0 ? (
               <TableRow>
                 <TableCell
-                  colSpan={columns.length}
+                  colSpan={columnCount}
                   className="h-24 text-center"
                 >
                   {loadingMessage}
                 </TableCell>
               </TableRow>
-            ) : table.getRowModel().rows.length ? (
-              table.getRowModel().rows.map((row) => (
+            ) : rows.length ? (
+              rows.map((row) => (
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && "selected"}
@@ -1493,7 +1520,7 @@ export function DataTable<TData extends RowData>({
             ) : (
               <TableRow>
                 <TableCell
-                  colSpan={columns.length}
+                  colSpan={columnCount}
                   className="h-24 text-center"
                 >
                   {emptyMessage}

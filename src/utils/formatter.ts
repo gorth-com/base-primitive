@@ -1,5 +1,5 @@
 import { detectResponseType, jsonParse } from "@better-fetch/fetch";
-import type { CallerResponseType } from "@/utils/interface";
+import type { ResponseType } from "@/utils/interface";
 import { absoluteUrlSchema, httpUrlSchema } from "@/utils/schema";
 
 export function formatUserInitials(name: string) {
@@ -21,63 +21,49 @@ export function formatUserInitials(name: string) {
 function appendQuery(search: URLSearchParams, key: string, value: unknown) {
   if (value == null) return;
   if (value instanceof Date) search.append(key, value.toISOString());
-  else if (Array.isArray(value))
-    value.forEach((item, index) =>
-      appendQuery(
-        search,
-        `${key}[${item !== null && typeof item === "object" ? index : ""}]`,
-        item,
-      ),
-    );
-  else if (typeof value === "object")
-    Object.entries(value).forEach(([child, item]) =>
-      appendQuery(search, `${key}[${child}]`, item),
-    );
-  else search.append(key, String(value));
+  else if (Array.isArray(value)) {
+    value.forEach((entry, index) => {
+      const suffix = entry !== null && typeof entry === "object" ? index : "";
+      appendQuery(search, `${key}[${suffix}]`, entry);
+    });
+  } else if (typeof value === "object") {
+    for (const [child, entry] of Object.entries(value))
+      appendQuery(search, `${key}[${child}]`, entry);
+  } else search.append(key, String(value));
 }
 
 export function formatRequestUrl(
   url: string | URL,
   baseURL?: string | null,
   query?: unknown,
-) {
+): URL {
+  const location = globalThis.location?.href;
   const value = String(url);
   const base = baseURL
-    ? httpUrlSchema.parse(new URL(baseURL, globalThis.location?.href))
-    : globalThis.location?.href;
-  let target: URL;
+    ? httpUrlSchema.parse(new URL(baseURL, location))
+    : location;
+  let path = value;
   if (
-    baseURL &&
-    base &&
+    base instanceof URL &&
     !absoluteUrlSchema.safeParse(value).success &&
     !value.startsWith("//")
   ) {
-    const directory = new URL(base);
-    directory.pathname = directory.pathname.endsWith("/")
-      ? directory.pathname
-      : directory.pathname + "/";
-    directory.search = "";
-    directory.hash = "";
-    target = new URL(value.startsWith("/") ? value.slice(1) : value, directory);
-  } else {
-    target = new URL(value, base);
+    if (!base.pathname.endsWith("/")) base.pathname += "/";
+    base.search = "";
+    base.hash = "";
+    if (path.startsWith("/")) path = path.slice(1);
   }
 
-  httpUrlSchema.parse(target);
+  const target = httpUrlSchema.parse(new URL(path, base));
   for (const [key, entry] of Object.entries(query ?? {}))
     appendQuery(target.searchParams, key, entry);
   return target;
 }
 
-export function isAuthenticationRequest({ url }: { url: string }) {
-  const { pathname } = formatRequestUrl(url, "https://caller.invalid");
-  return pathname === "/auth" || pathname.startsWith("/auth/");
-}
-
 export async function readResponseBody(
   response: Response,
-  type: CallerResponseType,
-) {
+  type: ResponseType,
+): Promise<unknown> {
   if (!response.body) return null;
   if (type === "content-type") type = detectResponseType(response);
   if (type === "stream") return response.body;
@@ -87,19 +73,23 @@ export async function readResponseBody(
   return type === "json" ? (jsonParse(text) as unknown) : text;
 }
 
+export function validateResponseByteLimit(maxResponseBytes?: number): void {
+  if (
+    maxResponseBytes !== undefined &&
+    (!Number.isSafeInteger(maxResponseBytes) || maxResponseBytes < 0)
+  )
+    throw new RangeError("maxResponseBytes must be a non-negative safe integer");
+}
+
 export function limitResponseBytes(
   response: Response,
   maxResponseBytes?: number,
-) {
+): Response {
+  validateResponseByteLimit(maxResponseBytes);
   if (maxResponseBytes === undefined || !response.body) return response;
-  if (!Number.isSafeInteger(maxResponseBytes) || maxResponseBytes < 0)
-    throw new RangeError(
-      "maxResponseBytes must be a non-negative safe integer",
-    );
 
-  const stream = response.body;
   let bytes = 0;
-  const bodyWithLimit = stream.pipeThrough(
+  const body = response.body.pipeThrough(
     new TransformStream<Uint8Array, Uint8Array>({
       transform(chunk, controller) {
         bytes += chunk.byteLength;
@@ -109,24 +99,29 @@ export function limitResponseBytes(
       },
     }),
   );
-  return new Response(bodyWithLimit, {
+  return new Response(body, {
     status: response.status,
     statusText: response.statusText,
     headers: response.headers,
   });
 }
 
-export function unwrapResponse(payload: unknown, unwrapData: boolean) {
-  if (
-    unwrapData &&
-    payload !== null &&
-    typeof payload === "object" &&
-    "data" in payload
-  ) {
-    return (payload as { data: unknown }).data;
+export function unwrapResponseData<T = unknown>(
+  payload: unknown,
+  unwrap: boolean,
+): T {
+  if (unwrap && payload !== null && typeof payload === "object" && "data" in payload) {
+    return (payload as { data: T }).data;
   }
+  return payload as T;
+}
 
-  return payload;
+/** @deprecated Use unwrapResponseData. */
+export { unwrapResponseData as unwrapResponse };
+
+export function isAuthenticationRequest({ url }: { url: string }) {
+  const { pathname } = formatRequestUrl(url, "https://caller.invalid");
+  return pathname === "/auth" || pathname.startsWith("/auth/");
 }
 
 export function getErrorMessage(details: unknown) {
