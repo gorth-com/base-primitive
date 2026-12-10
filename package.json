@@ -1,6 +1,6 @@
 {
   "name": "@gorth-com/primitive",
-  "version": "0.0.0-beta.2",
+  "version": "0.0.0-beta.3",
   "description": "React UI components, Tailwind CSS themes, layouts, hooks, and TanStack integrations for the gorth-io ecosystem.",
   "type": "module",
   "author": "Gorthenburg",
