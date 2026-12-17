@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import {
   DropdownMenu,
@@ -21,7 +23,7 @@ interface NotifyItemProps {
 }
 
 export function NotifyButton() {
-  const notify: NotifyItemProps[] = [
+  const [notify] = React.useState<NotifyItemProps[]>(() => [
     {
       title: "New Message",
       description: "You have new message from Natalie",
@@ -64,7 +66,7 @@ export function NotifyButton() {
       timestamp: new Date(),
       icon: Bell,
     },
-  ];
+  ]);
 
   return (
     <>
@@ -118,10 +120,7 @@ export function NotifyItem({
   title,
   description,
   timestamp,
-  icon,
 }: NotifyItemProps) {
-  const time = timestamp.toLocaleString();
-  const status = true;
 
   return (
     <>

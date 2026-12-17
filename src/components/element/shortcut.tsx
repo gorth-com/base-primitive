@@ -1,16 +1,5 @@
 import Link from "next/link";
-import {
-  CalendarDays,
-  CircleHelp,
-  LayoutGrid,
-  PanelTopOpen,
-  PieChart,
-  PlusCircle,
-  ReceiptText,
-  Settings,
-  ShieldCheck,
-  UserRound,
-} from "lucide-react";
+import { LayoutGrid, PlusCircle } from "lucide-react";
 
 import { Button } from "@/components/custom/button";
 import {
@@ -21,57 +10,6 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { NavSubItem } from "@/utils/interface";
-
-const shortcuts = [
-  {
-    description: "Lịch hẹn",
-    icon: CalendarDays,
-    title: "Lịch",
-    url: "/user/order",
-  },
-  {
-    description: "Quản lý hóa đơn",
-    icon: ReceiptText,
-    title: "Hóa đơn",
-    url: "/user/bill",
-  },
-  {
-    description: "Quản lý người dùng",
-    icon: UserRound,
-    title: "Người dùng",
-    url: "/admin/users",
-  },
-  {
-    description: "Phân quyền",
-    icon: ShieldCheck,
-    title: "Vai trò",
-    url: "/admin/users",
-  },
-  {
-    description: "Bảng điều khiển",
-    icon: PieChart,
-    title: "Tổng quan",
-    url: "/admin/statistics",
-  },
-  {
-    description: "Cài đặt tài khoản",
-    icon: Settings,
-    title: "Cài đặt",
-    url: "/admin/account/settings",
-  },
-  {
-    description: "Câu hỏi và hỗ trợ",
-    icon: CircleHelp,
-    title: "Trợ giúp",
-    url: "/contact",
-  },
-  {
-    description: "Các cửa sổ hữu ích",
-    icon: PanelTopOpen,
-    title: "Tiện ích",
-    url: "/admin",
-  },
-];
 
 export function Shortcut({ shortcuts }: { shortcuts: NavSubItem[] }) {
   return (

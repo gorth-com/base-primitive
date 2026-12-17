@@ -7,8 +7,8 @@ import { useTheme } from "@/providers/theme";
 import {
   GROUND_COLOR_OPTIONS,
   CHART_COLOR_OPTIONS,
+  PAINT_COLOR_OPTIONS,
   DEFAULT_CUSTOMIZER_STATE,
-  THEME_COLOR_OPTIONS,
   type ColorOption,
   type CustomizerState,
   useCustomizer,
@@ -109,7 +109,102 @@ export function Customizer({
     resetCustomizer();
   };
 
-  const customizerBody = (
+  return (
+    <>
+      {!isMobile ? (
+        <Sheet open={customizerOpen} onOpenChange={setCustomizerOpen}>
+          <SheetTrigger
+            render={
+              <Button
+                size={size}
+                variant={variant}
+                className={className}
+                aria-label="Open customizer"
+              />
+            }
+          >
+            <Settings aria-hidden="true" />
+          </SheetTrigger>
+          <SheetContent side="right" showCloseButton={false}>
+            <SheetHeader className="relative border-b pr-24 text-start">
+              <SheetTitle>Customizer</SheetTitle>
+              <SheetDescription>
+                Customize and preview in real time.
+              </SheetDescription>
+              <div className="absolute top-4 right-4 flex items-center gap-2">
+                {showReset ? (
+                  <Button
+                    size="icon"
+                    variant="destructive"
+                    onClick={handleReset}
+                    aria-label="Reset all settings to default values"
+                  >
+                    <RotateCcw className="size-4" />
+                  </Button>
+                ) : null}
+                <SheetClose render={<Button size="icon" variant="ghost" />}>
+                  <X className="size-4" />
+                  <span className="sr-only">Close</span>
+                </SheetClose>
+              </div>
+            </SheetHeader>
+            <CustomizerBody customizer={customizer} setColor={setColor} />
+          </SheetContent>
+        </Sheet>
+      ) : (
+        <Drawer
+          modal
+          open={customizerOpen}
+          onOpenChange={setCustomizerOpen}
+          swipeDirection="right"
+        >
+          <DrawerTrigger
+            render={
+              <Button
+                size={size}
+                variant={variant}
+                className={className}
+                aria-label="Open customizer"
+              />
+            }
+          >
+            <Settings aria-hidden="true" />
+          </DrawerTrigger>
+          <DrawerContent className="flex flex-col gap-0">
+            <DrawerHeader className="relative border-b p-4 pr-24 text-start">
+              <DrawerTitle>Customizer</DrawerTitle>
+              <DrawerDescription>
+                Customize and preview in real time.
+              </DrawerDescription>
+              <div className="absolute top-4 right-4 flex items-center gap-2">
+                {showReset ? (
+                  <Button
+                    size="icon"
+                    variant="destructive"
+                    onClick={handleReset}
+                    aria-label="Reset all settings to default values"
+                  >
+                    <RotateCcw className="size-4" />
+                  </Button>
+                ) : null}
+                <DrawerClose render={<Button size="icon" variant="ghost" />}>
+                  <X className="size-4" />
+                  <span className="sr-only">Close</span>
+                </DrawerClose>
+              </div>
+            </DrawerHeader>
+            <CustomizerBody customizer={customizer} setColor={setColor} />
+          </DrawerContent>
+        </Drawer>
+      )}
+    </>
+  );
+}
+function CustomizerBody({
+  customizer,
+  setColor,
+}: Pick<ReturnType<typeof useCustomizer>, "customizer" | "setColor">) {
+  return (
     <div className="no-scrollbar flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto">
       <div className="flex flex-col gap-2 p-4">
         <ThemeConfig />
@@ -124,90 +219,6 @@ export function Customizer({
         <CustomizerConfig customizer={customizer} setColor={setColor} />
       </div>
     </div>
-  );
-
-  const resetButton = showReset ? (
-    <Button
-      size="icon"
-      variant="destructive"
-      onClick={handleReset}
-      aria-label="Reset all settings to default values"
-    >
-      <RotateCcw className="size-4" />
-    </Button>
-  ) : null;
-
-  if (!isMobile) {
-    return (
-      <Sheet open={customizerOpen} onOpenChange={setCustomizerOpen}>
-        <SheetTrigger
-          render={
-            <Button
-              size={size}
-              variant={variant}
-              className={className}
-              aria-label="Open customizer"
-            />
-          }
-        >
-          <Settings aria-hidden="true" />
-        </SheetTrigger>
-        <SheetContent side="right" showCloseButton={false}>
-          <SheetHeader className="relative border-b pr-24 text-start">
-            <SheetTitle>Customizer</SheetTitle>
-            <SheetDescription>
-              Customize and preview in real time.
-            </SheetDescription>
-            <div className="absolute top-4 right-4 flex items-center gap-2">
-              {resetButton}
-              <SheetClose render={<Button size="icon" variant="ghost" />}>
-                <X className="size-4" />
-                <span className="sr-only">Close</span>
-              </SheetClose>
-            </div>
-          </SheetHeader>
-          {customizerBody}
-        </SheetContent>
-      </Sheet>
-    );
-  }
-
-  return (
-    <Drawer
-      modal
-      open={customizerOpen}
-      onOpenChange={setCustomizerOpen}
-      swipeDirection="right"
-    >
-      <DrawerTrigger
-        render={
-          <Button
-            size={size}
-            variant={variant}
-            className={className}
-            aria-label="Open customizer"
-          />
-        }
-      >
-        <Settings aria-hidden="true" />
-      </DrawerTrigger>
-      <DrawerContent className="flex flex-col gap-0">
-        <DrawerHeader className="relative border-b p-4 pr-24 text-start">
-          <DrawerTitle>Customizer</DrawerTitle>
-          <DrawerDescription>
-            Customize and preview in real time.
-          </DrawerDescription>
-          <div className="absolute top-4 right-4 flex items-center gap-2">
-            {resetButton}
-            <DrawerClose render={<Button size="icon" variant="ghost" />}>
-              <X className="size-4" />
-              <span className="sr-only">Close</span>
-            </DrawerClose>
-          </div>
-        </DrawerHeader>
-        {customizerBody}
-      </DrawerContent>
-    </Drawer>
   );
 }
 
@@ -247,7 +258,7 @@ function ColorGroup({
             )}
             style={
               {
-                backgroundColor: option.value,
+                backgroundColor: option.preview ?? option.value,
                 color:
                   option.value === "var(--foreground)"
                     ? "var(--background)"
@@ -283,7 +294,7 @@ function CustomizerConfig({
       />
       <ColorGroup
         label="Paint Color"
-        options={THEME_COLOR_OPTIONS}
+        options={PAINT_COLOR_OPTIONS}
         value={customizer.paint}
         onValueChange={(value) => setColor("paint", value)}
       />
@@ -319,7 +330,7 @@ function SectionTitle({
       )}
     >
       {title}
-      {showReset && onReset && (
+      {showReset && onReset ? (
         <Button
           type="button"
           size="icon"
@@ -330,7 +341,7 @@ function SectionTitle({
         >
           <RotateCcw className="size-4" />
         </Button>
-      )}
+      ) : null}
     </div>
   );
 }
@@ -379,7 +390,7 @@ function RadioGroupItem({
         <item.icon
           className={cn(
             !isTheme &&
-            "fill-muted-foreground stroke-muted-foreground group-data-checked:fill-primary group-data-checked:stroke-primary",
+              "fill-muted-foreground stroke-muted-foreground group-data-checked:fill-primary group-data-checked:stroke-primary",
           )}
           aria-hidden="true"
         />
@@ -544,6 +555,14 @@ function LayoutConfig() {
   );
 }
 
+function LeftToRightIcon(props: SVGProps<SVGSVGElement>) {
+  return <IconDir dir="ltr" {...props} />;
+}
+
+function RightToLeftIcon(props: SVGProps<SVGSVGElement>) {
+  return <IconDir dir="rtl" {...props} />;
+}
+
 function DirConfig() {
   const { defaultDir, dir, setDir } = useDirection();
   return (
@@ -565,16 +584,12 @@ function DirConfig() {
           {
             value: "ltr",
             label: "Left to Right",
-            icon: (props: SVGProps<SVGSVGElement>) => (
-              <IconDir dir="ltr" {...props} />
-            ),
+            icon: LeftToRightIcon,
           },
           {
             value: "rtl",
             label: "Right to Left",
-            icon: (props: SVGProps<SVGSVGElement>) => (
-              <IconDir dir="rtl" {...props} />
-            ),
+            icon: RightToLeftIcon,
           },
         ].map((item) => (
           <RadioGroupItem key={item.value} item={item} />

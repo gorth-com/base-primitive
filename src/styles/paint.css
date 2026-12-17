@@ -1,45 +1,255 @@
 /* shadcn paint presets: 18 upstream-compatible choices + 6 Gorth colors. */
 
-:root[color-paint="amber"] { --paint-50: var(--color-amber-50); --paint-500: var(--color-amber-500); --paint-600: var(--color-amber-600); --paint-700: var(--color-amber-700); --paint-800: var(--color-amber-800); }
-:root[color-paint="blue"] { --paint-50: var(--color-blue-50); --paint-500: var(--color-blue-500); --paint-600: var(--color-blue-600); --paint-700: var(--color-blue-700); --paint-800: var(--color-blue-800); }
-:root[color-paint="cyan"] { --paint-50: var(--color-cyan-50); --paint-500: var(--color-cyan-500); --paint-600: var(--color-cyan-600); --paint-700: var(--color-cyan-700); --paint-800: var(--color-cyan-800); }
-:root[color-paint="emerald"] { --paint-50: var(--color-emerald-50); --paint-500: var(--color-emerald-500); --paint-600: var(--color-emerald-600); --paint-700: var(--color-emerald-700); --paint-800: var(--color-emerald-800); }
-:root[color-paint="fuchsia"] { --paint-50: var(--color-fuchsia-50); --paint-500: var(--color-fuchsia-500); --paint-600: var(--color-fuchsia-600); --paint-700: var(--color-fuchsia-700); --paint-800: var(--color-fuchsia-800); }
-:root[color-paint="green"] { --paint-50: var(--color-green-50); --paint-500: var(--color-green-500); --paint-600: var(--color-green-600); --paint-700: var(--color-green-700); --paint-800: var(--color-green-800); }
-:root[color-paint="indigo"] { --paint-50: var(--color-indigo-50); --paint-500: var(--color-indigo-500); --paint-600: var(--color-indigo-600); --paint-700: var(--color-indigo-700); --paint-800: var(--color-indigo-800); }
-:root[color-paint="lime"] { --paint-50: var(--color-lime-50); --paint-500: var(--color-lime-500); --paint-600: var(--color-lime-600); --paint-700: var(--color-lime-700); --paint-800: var(--color-lime-800); }
-:root[color-paint="orange"] { --paint-50: var(--color-orange-50); --paint-500: var(--color-orange-500); --paint-600: var(--color-orange-600); --paint-700: var(--color-orange-700); --paint-800: var(--color-orange-800); }
-:root[color-paint="pink"] { --paint-50: var(--color-pink-50); --paint-500: var(--color-pink-500); --paint-600: var(--color-pink-600); --paint-700: var(--color-pink-700); --paint-800: var(--color-pink-800); }
-:root[color-paint="purple"] { --paint-50: var(--color-purple-50); --paint-500: var(--color-purple-500); --paint-600: var(--color-purple-600); --paint-700: var(--color-purple-700); --paint-800: var(--color-purple-800); }
-:root[color-paint="red"] { --paint-50: var(--color-red-50); --paint-500: var(--color-red-500); --paint-600: var(--color-red-600); --paint-700: var(--color-red-700); --paint-800: var(--color-red-800); }
-:root[color-paint="rose"] { --paint-50: var(--color-rose-50); --paint-500: var(--color-rose-500); --paint-600: var(--color-rose-600); --paint-700: var(--color-rose-700); --paint-800: var(--color-rose-800); }
-:root[color-paint="sky"] { --paint-50: var(--color-sky-50); --paint-500: var(--color-sky-500); --paint-600: var(--color-sky-600); --paint-700: var(--color-sky-700); --paint-800: var(--color-sky-800); }
-:root[color-paint="teal"] { --paint-50: var(--color-teal-50); --paint-500: var(--color-teal-500); --paint-600: var(--color-teal-600); --paint-700: var(--color-teal-700); --paint-800: var(--color-teal-800); }
-:root[color-paint="violet"] { --paint-50: var(--color-violet-50); --paint-500: var(--color-violet-500); --paint-600: var(--color-violet-600); --paint-700: var(--color-violet-700); --paint-800: var(--color-violet-800); }
-:root[color-paint="yellow"] { --paint-50: var(--color-yellow-50); --paint-500: var(--color-yellow-500); --paint-600: var(--color-yellow-600); --paint-700: var(--color-yellow-700); --paint-800: var(--color-yellow-800); }
+:root[color-paint="amber"] {
+  --paint-50: var(--color-amber-50);
+  --paint-400: var(--color-amber-400);
+  --paint-500: var(--color-amber-500);
+  --paint-600: var(--color-amber-600);
+  --paint-700: var(--color-amber-700);
+  --paint-800: var(--color-amber-800);
+}
+:root[color-paint="blue"] {
+  --paint-50: var(--color-blue-50);
+  --paint-400: var(--color-blue-400);
+  --paint-500: var(--color-blue-500);
+  --paint-600: var(--color-blue-600);
+  --paint-700: var(--color-blue-700);
+  --paint-800: var(--color-blue-800);
+}
+:root[color-paint="cyan"] {
+  --paint-50: var(--color-cyan-50);
+  --paint-400: var(--color-cyan-400);
+  --paint-500: var(--color-cyan-500);
+  --paint-600: var(--color-cyan-600);
+  --paint-700: var(--color-cyan-700);
+  --paint-800: var(--color-cyan-800);
+}
+:root[color-paint="emerald"] {
+  --paint-50: var(--color-emerald-50);
+  --paint-400: var(--color-emerald-400);
+  --paint-500: var(--color-emerald-500);
+  --paint-600: var(--color-emerald-600);
+  --paint-700: var(--color-emerald-700);
+  --paint-800: var(--color-emerald-800);
+}
+:root[color-paint="fuchsia"] {
+  --paint-50: var(--color-fuchsia-50);
+  --paint-400: var(--color-fuchsia-400);
+  --paint-500: var(--color-fuchsia-500);
+  --paint-600: var(--color-fuchsia-600);
+  --paint-700: var(--color-fuchsia-700);
+  --paint-800: var(--color-fuchsia-800);
+}
+:root[color-paint="green"] {
+  --paint-50: var(--color-green-50);
+  --paint-400: var(--color-green-400);
+  --paint-500: var(--color-green-500);
+  --paint-600: var(--color-green-600);
+  --paint-700: var(--color-green-700);
+  --paint-800: var(--color-green-800);
+}
+:root[color-paint="indigo"] {
+  --paint-50: var(--color-indigo-50);
+  --paint-400: var(--color-indigo-400);
+  --paint-500: var(--color-indigo-500);
+  --paint-600: var(--color-indigo-600);
+  --paint-700: var(--color-indigo-700);
+  --paint-800: var(--color-indigo-800);
+}
+:root[color-paint="lime"] {
+  --paint-50: var(--color-lime-50);
+  --paint-400: var(--color-lime-400);
+  --paint-500: var(--color-lime-500);
+  --paint-600: var(--color-lime-600);
+  --paint-700: var(--color-lime-700);
+  --paint-800: var(--color-lime-800);
+}
+:root[color-paint="orange"] {
+  --paint-50: var(--color-orange-50);
+  --paint-400: var(--color-orange-400);
+  --paint-500: var(--color-orange-500);
+  --paint-600: var(--color-orange-600);
+  --paint-700: var(--color-orange-700);
+  --paint-800: var(--color-orange-800);
+}
+:root[color-paint="pink"] {
+  --paint-50: var(--color-pink-50);
+  --paint-400: var(--color-pink-400);
+  --paint-500: var(--color-pink-500);
+  --paint-600: var(--color-pink-600);
+  --paint-700: var(--color-pink-700);
+  --paint-800: var(--color-pink-800);
+}
+:root[color-paint="purple"] {
+  --paint-50: var(--color-purple-50);
+  --paint-400: var(--color-purple-400);
+  --paint-500: var(--color-purple-500);
+  --paint-600: var(--color-purple-600);
+  --paint-700: var(--color-purple-700);
+  --paint-800: var(--color-purple-800);
+}
+:root[color-paint="red"] {
+  --paint-50: var(--color-red-50);
+  --paint-400: var(--color-red-400);
+  --paint-500: var(--color-red-500);
+  --paint-600: var(--color-red-600);
+  --paint-700: var(--color-red-700);
+  --paint-800: var(--color-red-800);
+}
+:root[color-paint="rose"] {
+  --paint-50: var(--color-rose-50);
+  --paint-400: var(--color-rose-400);
+  --paint-500: var(--color-rose-500);
+  --paint-600: var(--color-rose-600);
+  --paint-700: var(--color-rose-700);
+  --paint-800: var(--color-rose-800);
+}
+:root[color-paint="sky"] {
+  --paint-50: var(--color-sky-50);
+  --paint-400: var(--color-sky-400);
+  --paint-500: var(--color-sky-500);
+  --paint-600: var(--color-sky-600);
+  --paint-700: var(--color-sky-700);
+  --paint-800: var(--color-sky-800);
+}
+:root[color-paint="teal"] {
+  --paint-50: var(--color-teal-50);
+  --paint-400: var(--color-teal-400);
+  --paint-500: var(--color-teal-500);
+  --paint-600: var(--color-teal-600);
+  --paint-700: var(--color-teal-700);
+  --paint-800: var(--color-teal-800);
+}
+:root[color-paint="violet"] {
+  --paint-50: var(--color-violet-50);
+  --paint-400: var(--color-violet-400);
+  --paint-500: var(--color-violet-500);
+  --paint-600: var(--color-violet-600);
+  --paint-700: var(--color-violet-700);
+  --paint-800: var(--color-violet-800);
+}
+:root[color-paint="yellow"] {
+  --paint-50: var(--color-yellow-50);
+  --paint-400: var(--color-yellow-400);
+  --paint-500: var(--color-yellow-500);
+  --paint-600: var(--color-yellow-600);
+  --paint-700: var(--color-yellow-700);
+  --paint-800: var(--color-yellow-800);
+}
 
-:root[color-paint="zero"] { --paint-seed: var(--professional-main); }
-:root[color-paint="first"] { --paint-seed: var(--professional-primary-1); }
-:root[color-paint="second"] { --paint-seed: var(--professional-primary-2); }
-:root[color-paint="third"] { --paint-seed: var(--professional-primary-3); }
-:root[color-paint="fourth"] { --paint-seed: var(--professional-primary-4); }
-:root[color-paint="fifth"] { --paint-seed: var(--professional-primary-5); }
+/* Fixed shades for the Gorth palettes, shared with chart.css. */
+:root {
+  --neutral-paint: var(--color-neutral-900);
 
-:root[color-paint="zero"],
-:root[color-paint="first"],
-:root[color-paint="second"],
-:root[color-paint="third"],
-:root[color-paint="fourth"],
+  --zero-50: #fff1f4;
+  --zero-300: #f7a8b9;
+  --zero-400: #f18ca2;
+  --zero-500: var(--professional-main);
+  --zero-600: #d94c6c;
+  --zero-700: #b83452;
+  --zero-800: #962743;
+
+  --first-50: #f0efff;
+  --first-300: #adadff;
+  --first-400: #898bff;
+  --first-500: var(--professional-first);
+  --first-600: #4f50ec;
+  --first-700: #403dc6;
+  --first-800: #35339f;
+
+  --second-50: #effdfa;
+  --second-300: #7dddd6;
+  --second-400: #34b7b4;
+  --second-500: var(--professional-second);
+  --second-600: #087c7f;
+  --second-700: #076368;
+  --second-800: #084e54;
+
+  --third-50: #fff8eb;
+  --third-300: #ffcc77;
+  --third-400: #ffbb49;
+  --third-500: var(--professional-third);
+  --third-600: #e4850a;
+  --third-700: #b76309;
+  --third-800: #934c0d;
+
+  --fourth-50: #fff1f4;
+  --fourth-300: #f999ae;
+  --fourth-400: #f46987;
+  --fourth-500: var(--professional-fourth);
+  --fourth-600: #d6244c;
+  --fourth-700: #b5173a;
+  --fourth-800: #92132f;
+
+  --fifth-50: #eef8ff;
+  --fifth-300: #8ccaf9;
+  --fifth-400: #54acf2;
+  --fifth-500: var(--professional-fifth);
+  --fifth-600: #0b78d0;
+  --fifth-700: #0c60aa;
+  --fifth-800: #104d86;
+}
+
+:root.dark {
+  --neutral-paint: var(--color-neutral-200);
+}
+
+:root[color-paint="zero"] {
+  --paint-50: var(--zero-50);
+  --paint-400: var(--zero-400);
+  --paint-500: var(--zero-500);
+  --paint-600: var(--zero-600);
+  --paint-700: var(--zero-700);
+  --paint-800: var(--zero-800);
+}
+:root[color-paint="first"] {
+  --paint-50: var(--first-50);
+  --paint-400: var(--first-400);
+  --paint-500: var(--first-500);
+  --paint-600: var(--first-600);
+  --paint-700: var(--first-700);
+  --paint-800: var(--first-800);
+}
+:root[color-paint="second"] {
+  --paint-50: var(--second-50);
+  --paint-400: var(--second-400);
+  --paint-500: var(--second-500);
+  --paint-600: var(--second-600);
+  --paint-700: var(--second-700);
+  --paint-800: var(--second-800);
+}
+:root[color-paint="third"] {
+  --paint-50: var(--third-50);
+  --paint-400: var(--third-400);
+  --paint-500: var(--third-500);
+  --paint-600: var(--third-600);
+  --paint-700: var(--third-700);
+  --paint-800: var(--third-800);
+}
+:root[color-paint="fourth"] {
+  --paint-50: var(--fourth-50);
+  --paint-400: var(--fourth-400);
+  --paint-500: var(--fourth-500);
+  --paint-600: var(--fourth-600);
+  --paint-700: var(--fourth-700);
+  --paint-800: var(--fourth-800);
+}
 :root[color-paint="fifth"] {
-  --paint-50: color-mix(in oklch, white 92%, var(--paint-seed));
-  --paint-500: var(--paint-seed);
-  --paint-600: color-mix(in oklch, var(--paint-seed) 90%, black);
-  --paint-700: color-mix(in oklch, var(--paint-seed) 80%, black);
-  --paint-800: color-mix(in oklch, var(--paint-seed) 70%, black);
+  --paint-50: var(--fifth-50);
+  --paint-400: var(--fifth-400);
+  --paint-500: var(--fifth-500);
+  --paint-600: var(--fifth-600);
+  --paint-700: var(--fifth-700);
+  --paint-800: var(--fifth-800);
+}
+
+:root {
+  --navigation-accent: oklch(from var(--primary) l c h / 0.24);
 }
 
 :root[color-paint="primary"] {
-  --primary: var(--color-neutral-900);
+  --primary: var(--neutral-paint);
+  --primary-hover: var(--color-neutral-800);
   --primary-foreground: var(--color-neutral-50);
   --sidebar-primary: var(--color-neutral-900);
   --sidebar-primary-foreground: var(--color-neutral-50);
@@ -48,24 +258,23 @@
 }
 
 :root.dark[color-paint="primary"] {
-  --primary: var(--color-neutral-200);
+  --primary-hover: var(--color-neutral-300);
   --primary-foreground: var(--color-neutral-900);
   --sidebar-primary: var(--color-neutral-200);
   --sidebar-primary-foreground: var(--color-neutral-900);
 }
 
 :root[color-paint]:not([color-paint="primary"]) {
-  --primary: var(--paint-700);
-  --primary-foreground: var(--paint-50);
-  --sidebar-primary: var(--paint-600);
-  --sidebar-primary-foreground: var(--paint-50);
-  --paint: var(--paint-500);
-  --paint-foreground: var(--paint-50);
+  --primary: var(--paint-500);
+  --primary-foreground: var(--color-white);
+  --primary-hover: var(--paint-400);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --paint: var(--primary);
+  --paint-foreground: var(--primary-foreground);
 }
 
-:root.dark[color-paint]:not([color-paint="primary"]) {
-  --primary: var(--paint-800);
-  --primary-foreground: var(--paint-50);
-  --sidebar-primary: var(--paint-500);
-  --sidebar-primary-foreground: var(--paint-50);
+:root[color-paint="indigo"],
+:root[color-paint="violet"] {
+  --primary-hover: var(--paint-600);
 }

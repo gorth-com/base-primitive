@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import { useTheme } from "@/providers/theme";
 import { Button } from "@/components/custom/button";
 import { Switch } from "@/components/ui/switch";
@@ -10,8 +10,10 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/custom/dropdown";
-import { MoonStar, Moon, Sun, Monitor } from "lucide-react";
+import { Moon, Sun, Monitor } from "lucide-react";
 import { cn } from "cn";
+
+const subscribe = () => () => {};
 
 export function ModeSwitcher({
   className,
@@ -19,24 +21,9 @@ export function ModeSwitcher({
 }: React.ComponentProps<"span"> & {
   className?: string;
 }) {
-  const [layout, setLayout] = useState(2);
-  const { theme, setTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return (
-      <span className={cn("", className)} {...props}>
-        <Button variant="ghost" size="icon">
-          <Monitor className="size-4" />
-          <span className="sr-only">Toggle theme</span>
-        </Button>
-      </span>
-    );
-  }
+  const [layout] = useState(2);
+  const { theme, setTheme } = useTheme();
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
 
   // Hàm để cycle qua các theme: light -> dark -> system -> light
   const cycleTheme = () => {
@@ -49,25 +36,19 @@ export function ModeSwitcher({
     }
   };
 
-  const getCurrentIcon = () => {
-    if (theme === "system") {
-      return <Monitor className="size-4" />;
-    } else if (
-      theme === "dark" ||
-      (theme === "system" && resolvedTheme === "dark")
-    ) {
-      return <Moon className="size-4" />;
-    } else {
-      return <Sun className="size-4" />;
-    }
-  };
+  const ThemeIcon = theme === "system" ? Monitor : theme === "dark" ? Moon : Sun;
 
   return (
     <span className={cn("", className)} {...props}>
-      {layout === 0 ? (
+      {!mounted ? (
+        <Button variant="ghost" size="icon">
+          <Monitor className="size-4" />
+          <span className="sr-only">Toggle theme</span>
+        </Button>
+      ) : layout === 0 ? (
         <DropdownMenu>
           <DropdownMenuTrigger render={<Button variant="ghost" size="icon" />}>
-            {getCurrentIcon()}
+            <ThemeIcon className="size-4" />
             <span className="sr-only">Toggle theme</span>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="center">
@@ -104,7 +85,7 @@ export function ModeSwitcher({
           <DropdownMenuTrigger render={<Button variant="ghost" size="icon" />}>
             {/* <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" /> */}
             {/* <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" /> */}
-            {getCurrentIcon()}
+            <ThemeIcon className="size-4" />
             <span className="sr-only">Toggle theme</span>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
@@ -127,7 +108,7 @@ export function ModeSwitcher({
           {/* <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" /> */}
           {/* <MoonStar className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:-rotate-0 dark:scale-100" /> */}
           {/*<Moon className="h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />*/}
-          {getCurrentIcon()}
+          <ThemeIcon className="size-4" />
           <span className="sr-only">Toggle theme</span>
           {/* <span className="sr-only">Toggle theme</span> */}
         </Button>
@@ -148,24 +129,9 @@ export function ModeToggle({
 }: React.ComponentProps<"span"> & {
   className?: string;
 }) {
-  const [layout, setLayout] = useState(0);
-  const { theme, setTheme, resolvedTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return (
-      <span className={cn("", className)} {...props}>
-        <Button variant="ghost" size="icon">
-          <Monitor className="size-4" />
-          <span className="sr-only">Toggle theme</span>
-        </Button>
-      </span>
-    );
-  }
+  const [layout] = useState(0);
+  const { theme, setTheme } = useTheme();
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
 
   // Hàm để cycle qua các theme: light -> dark -> system -> light
   const cycleTheme = () => {
@@ -178,25 +144,19 @@ export function ModeToggle({
     }
   };
 
-  const getCurrentIcon = () => {
-    if (theme === "system") {
-      return <Monitor className="size-4" />;
-    } else if (
-      theme === "dark" ||
-      (theme === "system" && resolvedTheme === "dark")
-    ) {
-      return <Moon className="size-4" />;
-    } else {
-      return <Sun className="size-4" />;
-    }
-  };
+  const ThemeIcon = theme === "system" ? Monitor : theme === "dark" ? Moon : Sun;
 
   return (
     <span className={cn("", className)} {...props}>
-      {layout === 0 ? (
+      {!mounted ? (
+        <Button variant="ghost" size="icon">
+          <Monitor className="size-4" />
+          <span className="sr-only">Toggle theme</span>
+        </Button>
+      ) : layout === 0 ? (
         <DropdownMenu>
           <DropdownMenuTrigger render={<Button variant="ghost" size="icon" />}>
-            {getCurrentIcon()}
+            <ThemeIcon className="size-4" />
             <span className="sr-only">Toggle theme</span>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="center">
@@ -233,7 +193,7 @@ export function ModeToggle({
           <DropdownMenuTrigger render={<Button variant="ghost" size="icon" />}>
             {/* <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" /> */}
             {/* <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" /> */}
-            {getCurrentIcon()}
+            <ThemeIcon className="size-4" />
             <span className="sr-only">Toggle theme</span>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
@@ -256,7 +216,7 @@ export function ModeToggle({
           {/* <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" /> */}
           {/* <MoonStar className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:-rotate-0 dark:scale-100" /> */}
           {/*<Moon className="h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />*/}
-          {getCurrentIcon()}
+          <ThemeIcon className="size-4" />
           <span className="sr-only">Toggle theme (Light/Dark/System)</span>
           {/* <span className="sr-only">Toggle theme</span> */}
         </Button>

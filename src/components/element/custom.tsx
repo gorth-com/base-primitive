@@ -1,17 +1,14 @@
 // components/ui/option-card.tsx
-import React, { ComponentProps, ReactNode } from "react";
+import React, { ReactNode } from "react";
 import { cn } from "cn"
 import { RadioGroupItem } from "@/components/ui/radio-group"
 import { Label } from "@/components/ui/label"
-import { Checkbox } from "@/components/ui/checkbox";
 
 type Flip = "horizontal" | "vertical";
 type Pull = "left" | "right" | "center";
 type Border = "square" | "circle";
-type InputType = "radio" | "checkbox"
 type Type = "visible" | "hidden"
 // type Tag = "visible" | "hidden"
-type Position = 'top' | 'right' | 'bottom' | 'left' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
 
 interface RadioInputOptionProps {
   label: string
@@ -19,7 +16,6 @@ interface RadioInputOptionProps {
   value: string
 	selected?: boolean
 	type?: Type
-  // type?: InputType
   hoverEffect?: boolean
   className?: string
   icon?: ReactNode
@@ -28,34 +24,16 @@ interface RadioInputOptionProps {
 	border?: Border
 	onSelect: (value: string) => void
 	style?: React.CSSProperties
-  // position?: Position
-}
-
-interface CheckboxInputOptionProps {
-  label: string
-  description?: string
-  value: string
-	selected?: boolean
-	type?: Type
-  // type?: InputType
-  hoverEffect?: boolean
-  className?: string
-  icon?: ReactNode
-	flip?: Flip
-	pull?: Pull
-	border?: Border
-	onSelect: (value: string) => void
-  // position?: Position
 }
 
 export function RadioInputOption({
   label = "",
   description = "",
   value,
-	selected,
+	selected: _selected,
 	// tag = "visible",
 	type = "visible",
-	hoverEffect = true,
+	hoverEffect: _hoverEffect,
 	icon,
 	flip,
 	pull = "left",
@@ -140,18 +118,18 @@ export function RadioInputOption({
 						{icon}
 						<Label htmlFor={value}>{label}</Label>
 					</div>
-					{description && (
+					{description ? (
 						<span className="text-sm text-muted-foreground">{description}</span>
-					)}
+					) : null}
 				</div>
 			</div>
 			{/* <div className="flex items-center space-x-2">
 				<RadioGroupItem value={value} id={value} />
 				<div className="flex flex-col">
 					<Label htmlFor={value}>{label}</Label>
-					{description && (
+					{description ? (
 						<span className="text-sm text-muted-foreground">{description}</span>
-					)}
+					) : null}
 				</div>
 			</div> */}
 		</>
@@ -162,10 +140,10 @@ export function CheckboxInputOption({
   label = "",
   description = "",
   value,
-	selected = false,
+	selected: _selected,
 	// tag = "visible",
 	type = "visible",
-	hoverEffect = true,
+	hoverEffect: _hoverEffect,
 	className,
 	icon,
 	flip,
@@ -223,9 +201,9 @@ export function CheckboxInputOption({
 						{icon}
 						<Label htmlFor={value}>{label}</Label>
 					</div>
-					{description && (
+					{description ? (
 						<span className="text-sm text-muted-foreground">{description}</span>
-					)}
+					) : null}
 				</div>
 			</div>
 		</>

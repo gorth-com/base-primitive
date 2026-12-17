@@ -89,10 +89,11 @@ export interface AppSidebarUserProps {
 export interface SidebarProps {
   user: UserProps;
   navMain: NavMainItem[];
+  navSub?: NavMainItem[];
   navSecondary: NavMainItem[];
   navDropdown: NavMainItem[];
   navSignal: NavMainItem[];
-  projects: ProjectProps[];
+  projects?: ProjectProps[];
   teams?: TeamProps[];
   brand?: BrandProps;
 }
@@ -300,6 +301,10 @@ export interface DataTableNav {
 export interface DataTableBaseProps<TData extends RowData> {
   columns: ColumnDef<DataTableFeatures, TData, any>[];
   data: TData[];
+  /** Add padding to the first and last cells of each row. */
+  inset?: boolean;
+  /** Class name for header, body, loading, and empty rows. */
+  rowClassName?: string;
   fluidColumn?: string;
   pageSizeOptions?: number[];
   getRowId?: TableOptions<DataTableFeatures, TData>["getRowId"];
@@ -628,7 +633,10 @@ export type ResponseType =
 /** @deprecated Use ResponseType. */
 export type CallerResponseType = ResponseType;
 
-export interface TransportOptions<Body = unknown, Query = Record<string, unknown>>
+export interface TransportOptions<
+  Body = unknown,
+  Query = Record<string, unknown>,
+>
   extends
     Omit<RequestInit, "body">,
     Pick<
@@ -644,8 +652,10 @@ export interface TransportOptions<Body = unknown, Query = Record<string, unknown
 }
 
 /** Options for the public caller. */
-export interface CallerOptions<Body = unknown, Query = Record<string, unknown>>
-  extends TransportOptions<Body, Query> {}
+export interface CallerOptions<
+  Body = unknown,
+  Query = Record<string, unknown>,
+> extends TransportOptions<Body, Query> {}
 
 export type FetcherResponseHandler<TData> = (
   response: Response,

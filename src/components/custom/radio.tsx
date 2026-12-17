@@ -4,16 +4,6 @@ import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 import { cn } from "cn"
 
-function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
-  return (
-    <RadioGroupPrimitive
-      data-slot="radio-group"
-      className={cn("grid w-full gap-3", className)}
-      {...props}
-    />
-  )
-}
-
 function RadioGroupItem({
   className,
   children,
@@ -40,5 +30,7 @@ function RadioGroupItem({
   )
 }
 
-export { RadioGroup, RadioGroupItem, RadioPrimitive, RadioGroupPrimitive }
+export { RadioGroupItem, RadioPrimitive, RadioGroupPrimitive }
+
+export { RadioGroup } from "@/components/ui/radio-group"
 

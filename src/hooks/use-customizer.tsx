@@ -9,12 +9,30 @@ export type ColorOption = {
   key: string
   label: string
   value: string
+  preview?: string
 }
 
 export type CustomizerState = {
   ground: string
   paint: string
   chart: string
+}
+
+function withPalettePreviews(
+  options: ColorOption[],
+  neutral: ColorOption,
+): ColorOption[] {
+  const gorthPresets = new Set(["zero", "first", "second", "third", "fourth", "fifth"])
+
+  return [
+    neutral,
+    ...options.map((option) => ({
+      ...option,
+      preview: gorthPresets.has(option.key)
+        ? `var(--${option.key}-500)`
+        : `var(--color-${option.key}-500)`,
+    })),
+  ]
 }
 
 export const GROUND_COLOR_OPTIONS: ColorOption[] = [
@@ -27,12 +45,7 @@ export const GROUND_COLOR_OPTIONS: ColorOption[] = [
   { key: "taupe", label: "Taupe", value: "oklch(0.547 0.021 43.1)" },
 ]
 
-export const THEME_COLOR_OPTIONS: ColorOption[] = [
-  {
-    key: "primary",
-    label: "Primary",
-    value: "var(--foreground)",
-  },
+export const PAINT_COLOR_OPTIONS = withPalettePreviews([
   { key: "amber", label: "Amber", value: "#f59e0b" },
   { key: "blue", label: "Blue", value: "#3b82f6" },
   { key: "cyan", label: "Cyan", value: "#06b6d4" },
@@ -56,10 +69,9 @@ export const THEME_COLOR_OPTIONS: ColorOption[] = [
   { key: "third", label: "Third", value: "#ffab1d" },
   { key: "fourth", label: "Fourth", value: "#eb3d63" },
   { key: "fifth", label: "Fifth", value: "#2092ec" },
-]
+], { key: "primary", label: "Primary", value: "var(--foreground)", preview: "var(--neutral-paint)" })
 
-export const CHART_COLOR_OPTIONS: ColorOption[] = [
-  { key: "neutral", label: "Neutral", value: "var(--foreground)" },
+export const CHART_COLOR_OPTIONS = withPalettePreviews([
   { key: "amber", label: "Amber", value: "oklch(0.769 0.188 70.08)" },
   { key: "blue", label: "Blue", value: "oklch(0.623 0.214 259.815)" },
   { key: "cyan", label: "Cyan", value: "oklch(0.715 0.143 215.221)" },
@@ -83,11 +95,11 @@ export const CHART_COLOR_OPTIONS: ColorOption[] = [
   { key: "third", label: "Third", value: "oklch(0.80396 0.1659 72.547)" },
   { key: "fourth", label: "Fourth", value: "oklch(0.62935 0.20911 13.391)" },
   { key: "fifth", label: "Fifth", value: "oklch(0.64487 0.16476 248.642)" },
-]
+], { key: "neutral", label: "Neutral", value: "var(--foreground)", preview: "var(--neutral-paint)" })
 
 export const DEFAULT_CUSTOMIZER_STATE: CustomizerState = {
   ground: GROUND_COLOR_OPTIONS[0].key,
-  paint: THEME_COLOR_OPTIONS[0].key,
+  paint: PAINT_COLOR_OPTIONS[0].key,
   chart: CHART_COLOR_OPTIONS[0].key,
 }
 
@@ -99,7 +111,7 @@ const STORAGE_KEYS: Record<keyof CustomizerState, string> = {
 
 const OPTION_GROUPS: Record<keyof CustomizerState, ColorOption[]> = {
   ground: GROUND_COLOR_OPTIONS,
-  paint: THEME_COLOR_OPTIONS,
+  paint: PAINT_COLOR_OPTIONS,
   chart: CHART_COLOR_OPTIONS,
 }
 
@@ -126,63 +138,78 @@ function applyCustomizerState(state: CustomizerState) {
 }
 
 export function useCustomizer() {
-  const groundCookie = useCookie(
+  const {
+    value: groundValue,
+    ready: groundReady,
+    setValue: setGround,
+    resetValue: resetGround,
+  } = useCookie(
     STORAGE_KEYS.ground,
     DEFAULT_CUSTOMIZER_STATE.ground
   )
-  const paintCookie = useCookie(
+  const {
+    value: paintValue,
+    ready: paintReady,
+    setValue: setPaint,
+    resetValue: resetPaint,
+  } = useCookie(
     STORAGE_KEYS.paint,
     DEFAULT_CUSTOMIZER_STATE.paint
   )
-  const chartCookie = useCookie(
+  const {
+    value: chartValue,
+    ready: chartReady,
+    setValue: setChart,
+    resetValue: resetChart,
+  } = useCookie(
     STORAGE_KEYS.chart,
     DEFAULT_CUSTOMIZER_STATE.chart
   )
   const customizer = useMemo<CustomizerState>(
     () => ({
-      ground: validateKey("ground", groundCookie.value),
-      paint: validateKey("paint", paintCookie.value),
-      chart: validateKey("chart", chartCookie.value),
+      ground: validateKey("ground", groundValue),
+      paint: validateKey("paint", paintValue),
+      chart: validateKey("chart", chartValue),
     }),
-    [groundCookie.value, chartCookie.value, paintCookie.value]
+    [groundValue, chartValue, paintValue]
   )
 
   useEffect(() => {
-    if (!groundCookie.ready || !paintCookie.ready || !chartCookie.ready) return
+    if (!groundReady || !paintReady || !chartReady) return
 
     const previousValue = getCookie("color_base")
     if (previousValue !== undefined) {
       if (getCookie(STORAGE_KEYS.ground) === undefined) {
-        groundCookie.setValue(validateKey("ground", previousValue))
+        setGround(validateKey("ground", previousValue))
       }
       removeCookie("color_base")
     }
     applyCustomizerState(customizer)
   }, [
-    groundCookie.ready,
-    chartCookie.ready,
+    groundReady,
+    chartReady,
     customizer,
-    paintCookie.ready,
-    groundCookie.setValue,
+    paintReady,
+    setGround,
   ])
 
   const setColor = useCallback(
     (key: keyof CustomizerState, value: string) => {
       const validatedValue = validateKey(key, value)
 
-      if (key === "ground") groundCookie.setValue(validatedValue)
-      if (key === "paint") paintCookie.setValue(validatedValue)
-      if (key === "chart") chartCookie.setValue(validatedValue)
+      if (key === "ground") setGround(validatedValue)
+      if (key === "paint") setPaint(validatedValue)
+      if (key === "chart") setChart(validatedValue)
     },
-    [groundCookie.setValue, chartCookie.setValue, paintCookie.setValue]
+    [setGround, setChart, setPaint]
   )
 
   const resetCustomizer = useCallback(() => {
-    groundCookie.resetValue()
-    paintCookie.resetValue()
-    chartCookie.resetValue()
+    resetGround()
+    resetPaint()
+    resetChart()
     applyCustomizerState(DEFAULT_CUSTOMIZER_STATE)
-  }, [groundCookie.resetValue, chartCookie.resetValue, paintCookie.resetValue])
+  }, [resetGround, resetChart, resetPaint])
 
   return { customizer, resetCustomizer, setColor }
 }

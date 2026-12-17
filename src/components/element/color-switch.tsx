@@ -1,13 +1,12 @@
 "use client";
 // components/theme-color-switch.tsx
 import React, { useState } from "react";
-import { useSelectedLayoutSegment } from "next/navigation";
 import { Button } from "@/components/custom/button"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { cn } from "cn"
 // import { useConfig } from "@/hooks/use-config";
 
-export function ColorSwitch(props: {}) {
+export function ColorSwitch(_props: {}) {
   return (
     <>
 
@@ -15,7 +14,7 @@ export function ColorSwitch(props: {}) {
   )
 }
 
-const themeColors = [
+const paintColors = [
   { name: "Pink", value: "#FF00AA" },
   { name: "Blue", value: "#3B82F6" },
   { name: "Green", value: "#22C55E" },
@@ -25,10 +24,10 @@ const themeColors = [
 ] as const
 
 export function ThemeColorSwitch() {
-  const [currentColor, setCurrentColor] = useState<typeof themeColors[number]["value"]>(themeColors[0].value)
+  const [currentPaint, setCurrentPaint] = useState<typeof paintColors[number]["value"]>(paintColors[0].value)
 
-  const handleColorChange = (color: typeof themeColors[number]["value"]) => {
-    setCurrentColor(color)
+  const handlePaintChange = (color: typeof paintColors[number]["value"]) => {
+    setCurrentPaint(color)
     // Convert hex to HSL
     const hsl = hexToHSL(color)
     // Update CSS variables
@@ -41,19 +40,19 @@ export function ThemeColorSwitch() {
       <PopoverTrigger render={<Button variant="outline" className="w-10 h-10 p-0" />}>
         <div
           className="w-6 h-6 rounded-full"
-          style={{ backgroundColor: currentColor }}
+          style={{ backgroundColor: currentPaint }}
         />
       </PopoverTrigger>
       <PopoverContent className="w-48 p-2">
         <div className="grid grid-cols-3 gap-2">
-          {themeColors.map((color) => (
+          {paintColors.map((color) => (
             <button
               key={color.value}
-              onClick={() => handleColorChange(color.value)}
+              onClick={() => handlePaintChange(color.value)}
               className={cn(
                 "w-full aspect-square rounded-md border-2 transition-all",
                 "hover:scale-110 focus:outline-none focus:ring-2 focus:ring-offset-2",
-                currentColor === color.value ? "border-primary" : "border-transparent"
+                currentPaint === color.value ? "border-primary" : "border-transparent"
               )}
               style={{ backgroundColor: color.value }}
               title={color.name}

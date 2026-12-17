@@ -7,8 +7,40 @@ const badgeVariants = cva(
   "inline-flex items-center justify-center rounded-sm border px-2 py-0.5 text-xs font-medium w-fit h-6 whitespace-nowrap shrink-0 [&>svg]:size-3 gap-1 [&>svg]:pointer-events-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive transition-[color,box-shadow] overflow-hidden",
   {
     variants: {
+      intent: {
+        default: "[--intent:var(--primary)] [--on-intent:var(--color-white)]",
+        main: "[--intent:var(--professional-main)] [--on-intent:var(--color-white)]",
+        sub: "[--intent:var(--professional-sub)] [--on-intent:var(--color-white)]",
+        minor:
+          "[--intent:var(--professional-minor)] [--on-intent:var(--color-white)]",
+        success:
+          "[--intent:var(--professional-success)] [--on-intent:var(--color-white)]",
+        info: "[--intent:var(--professional-info)] [--on-intent:var(--color-white)]",
+        warning:
+          "[--intent:var(--professional-warning)] [--on-intent:var(--color-white)]",
+        danger:
+          "[--intent:var(--professional-danger)] [--on-intent:var(--color-white)]",
+        light:
+          "[--intent:var(--professional-light)] [--on-intent:var(--color-black)]",
+        dark: "[--intent:var(--professional-dark)] [--on-intent:var(--color-white)]",
+        first:
+          "[--intent:var(--professional-first)] [--on-intent:var(--color-white)]",
+        second:
+          "[--intent:var(--professional-second)] [--on-intent:var(--color-white)]",
+        third:
+          "[--intent:var(--professional-third)] [--on-intent:var(--color-white)]",
+        fourth:
+          "[--intent:var(--professional-fourth)] [--on-intent:var(--color-white)]",
+        fifth:
+          "[--intent:var(--professional-fifth)] [--on-intent:var(--color-white)]",
+      },
       variant: {
-        default: "bg-primary text-primary-foreground [a]:hover:bg-primary/80",
+        default:
+          "bg-(--intent) text-(color:--on-intent) [a&]:hover:bg-(--intent)/80",
+        label:
+          "border-transparent bg-(--intent)/24 text-(color:--intent) [a&]:hover:bg-(--intent) [a&]:hover:text-(color:--on-intent)",
+        reverse:
+          "border-(--intent) bg-background text-(color:--intent) [a&]:hover:bg-(--intent) [a&]:hover:text-(color:--on-intent)",
         secondary:
           "bg-secondary text-secondary-foreground [a]:hover:bg-secondary/80",
         destructive:
@@ -17,40 +49,11 @@ const badgeVariants = cva(
           "border-border text-foreground [a]:hover:bg-muted [a]:hover:text-muted-foreground",
         ghost:
           "hover:bg-muted hover:text-muted-foreground dark:hover:bg-muted/50",
-        link: "text-primary underline-offset-4 hover:underline",
-        // default:
-        //   "border-transparent bg-primary text-primary-foreground [a&]:hover:bg-primary/90",
-        // secondary:
-        //   "border-transparent bg-secondary text-secondary-foreground [a&]:hover:bg-secondary/90",
-        // destructive:
-        //   "border-transparent bg-destructive text-white [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
-        // outline:
-        //   "text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
-        minor:
-          "border-transparent bg-professional-secondary/16 text-professional-secondary font-medium [a&]:hover:bg-professional-secondary/90",
-        danger:
-          "border-transparent bg-professional-danger/16 text-professional-danger font-medium [a&]:hover:bg-professional-danger/90",
-        warning:
-          "border-transparent bg-professional-warning/16 text-professional-warning font-medium [a&]:hover:bg-professional-warning/90",
-        success:
-          "border-transparent bg-professional-success/16 text-professional-success font-medium [a&]:hover:bg-professional-success/90",
-        info: "border-transparent bg-professional-info/16 text-professional-info font-medium [a&]:hover:bg-professional-info/90",
-        light:
-          "border-transparent bg-professional-light/16 text-professional-light font-medium [a&]:hover:bg-professional-light/90",
-        dark: "border-transparent bg-professional-dark/16 text-professional-dark font-medium [a&]:hover:bg-professional-dark/90",
-        "primary-1":
-          "border-transparent bg-professional-primary-1/16 text-professional-primary-1 font-medium [a&]:hover:bg-professional-primary-1/90",
-        "primary-2":
-          "border-transparent bg-professional-primary-2/16 text-professional-primary-2 font-medium [a&]:hover:bg-professional-primary-2/90",
-        "primary-3":
-          "border-transparent bg-professional-primary-3/16 text-professional-primary-3 font-medium [a&]:hover:bg-professional-primary-3/90",
-        "primary-4":
-          "border-transparent bg-professional-primary-4/16 text-professional-primary-4 font-medium [a&]:hover:bg-professional-primary-4/90",
-        "primary-5":
-          "border-transparent bg-professional-primary-5/16 text-professional-primary-5 font-medium [a&]:hover:bg-professional-primary-5/90",
+        link: "text-(color:--intent) underline-offset-4 hover:underline",
       },
     },
     defaultVariants: {
+      intent: "default",
       variant: "default",
     },
   },
@@ -58,6 +61,7 @@ const badgeVariants = cva(
 
 function Badge({
   className,
+  intent = "default",
   variant = "default",
   render,
   ...props
@@ -66,7 +70,7 @@ function Badge({
     defaultTagName: "span",
     props: mergeProps<"span">(
       {
-        className: cn(badgeVariants({ variant }), className),
+        className: cn(badgeVariants({ intent, variant }), className),
       },
       props,
     ),

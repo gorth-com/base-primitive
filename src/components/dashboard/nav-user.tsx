@@ -2,6 +2,7 @@
 
 import React, { JSX } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   Tooltip,
   TooltipContent,
@@ -21,6 +22,9 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/custom/dropdown";
 import {
@@ -37,9 +41,7 @@ import {
   CreditCard,
   LogOut,
   Sparkles,
-  Bolt,
-  LogIn,
-  KeySquare,
+  User,
   LucideIcon,
 } from "lucide-react";
 
@@ -47,7 +49,6 @@ import type {
   AppSidebarUserProps,
   AuthSidebarProps,
   NavDropdown,
-  NavMainItem,
   UserProps,
 } from "@/utils/interface";
 
@@ -125,53 +126,74 @@ export function NavUserDropdown({
   nav: NavDropdown;
   auth: AuthSidebarProps;
 }): JSX.Element {
+  const pathname = usePathname();
+  const items = auth.authenticated ? nav.main : nav.secondary;
+
   return (
     <>
       <DropdownMenuGroup>
-        <NavAccount user={user} />
+        <DropdownMenuLabel className="px-2.5 py-2 text-sm font-normal text-popover-foreground">
+          <NavIdentity user={user} />
+        </DropdownMenuLabel>
       </DropdownMenuGroup>
-      {auth.authenticated && nav.main.length > 0 && (
+      {items.length > 0 && (
         <>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
-            {nav.main.map((item) => (
-              <NavDropdownItem
-                key={item.url}
-                icon={item.icon}
-                title={item.title}
-                link={item.url}
-              />
-            ))}
+            {items.map((item) => {
+              if (item.items?.length) {
+                return (
+                  <DropdownMenuSub key={item.url}>
+                    <DropdownMenuSubTrigger
+                      data-active={item.items.some((child) => child.url === pathname) || undefined}
+                    >
+                      <item.icon />
+                      <span>{item.title}</span>
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuSubContent>
+                      <DropdownMenuGroup>
+                        {item.items.map((child) => (
+                          <NavDropdownItem
+                            key={child.url}
+                            icon={child.icon}
+                            title={child.title}
+                            link={child.url}
+                            current={child.url === pathname}
+                          />
+                        ))}
+                      </DropdownMenuGroup>
+                    </DropdownMenuSubContent>
+                  </DropdownMenuSub>
+                );
+              }
+
+              const action = auth.authenticated ? undefined
+                : item.url.endsWith("/sign-in") ? auth.login
+                : item.url.endsWith("/sign-up") ? auth.register
+                : undefined;
+
+              return (
+                <NavDropdownItem
+                  key={item.url}
+                  icon={item.icon}
+                  title={item.title}
+                  action={action}
+                  link={action ? undefined : item.url}
+                />
+              );
+            })}
           </DropdownMenuGroup>
         </>
       )}
-      {(auth.authenticated || nav.secondary.length > 0) && (
+      {auth.authenticated && (
         <>
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
-            {auth.authenticated ? (
-              <NavDropdownItem
-                icon={LogOut}
-                title="Sign out"
-                action={auth.logout}
-              />
-            ) : (
-              nav.secondary.map((item) => {
-                const isSignIn = item.url.endsWith("/sign-in");
-                const isSignUp = item.url.endsWith("/sign-up");
-                return (
-                  <NavDropdownItem
-                    key={item.url}
-                    icon={item.icon}
-                    title={item.title}
-                    action={
-                      isSignIn ? auth.login : isSignUp ? auth.register : undefined
-                    }
-                    link={!isSignIn && !isSignUp ? item.url : undefined}
-                  />
-                );
-              })
-            )}
+            <NavDropdownItem
+              icon={LogOut}
+              title="Sign out"
+              action={auth.logout}
+            />
           </DropdownMenuGroup>
         </>
       )}
@@ -196,9 +218,14 @@ export function NavUser({
         <>
           <DropdownMenu>
             <DropdownMenuTrigger
+              aria-label="Account menu"
               render={<Button variant="ghost" size="icon" className="p-0" />}
             >
-              <NavAvatar user={user} />
+              {auth.authenticated ? (
+                <NavAvatar user={user} />
+              ) : (
+                <User data-icon="inline-start" aria-hidden="true" />
+              )}
             </DropdownMenuTrigger>
             <DropdownMenuContent
               className="min-w-56 rounded-lg"
@@ -300,7 +327,7 @@ export function NavAccount({
       className={cn(
         "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
         className,
-        "h-14 w-full gap-2 focus:bg-sidebar-accent focus:text-sidebar-accent-foreground not-data-[variant=destructive]:focus:**:text-sidebar-accent-foreground",
+        "h-14 w-full gap-2 focus:bg-sidebar-accent focus:text-sidebar-accent-foreground",
       )}
     >
       <NavIdentity user={user} />
@@ -450,21 +477,22 @@ export function NavDropdownItem({
   title,
   link,
   action,
+  current = false,
 }: {
-  icon: LucideIcon;
+  icon?: LucideIcon;
   title: string;
   link?: string;
   action?: () => void;
+  current?: boolean;
 }) {
   return (
-    <>
-      <DropdownMenuItem
-        onClick={action}
-        render={link ? <Link href={link} /> : undefined}
-      >
-        <Icon className="size-4" />
-        <span>{title}</span>
-      </DropdownMenuItem>
-    </>
+    <DropdownMenuItem
+      onClick={action}
+      aria-current={current ? "page" : undefined}
+      render={link ? <Link href={link} /> : undefined}
+    >
+      {Icon && <Icon />}
+      <span>{title}</span>
+    </DropdownMenuItem>
   );
 }

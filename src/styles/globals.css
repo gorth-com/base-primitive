@@ -54,19 +54,19 @@
   --color-professional-main: var(--professional-main);
   --color-professional-sub: var(--professional-sub);
 
-  --color-professional-primary-1: var(--professional-primary-1);
-  --color-professional-primary-2: var(--professional-primary-2);
-  --color-professional-primary-3: var(--professional-primary-3);
-  --color-professional-primary-4: var(--professional-primary-4);
-  --color-professional-primary-5: var(--professional-primary-5);
+  --color-professional-first: var(--professional-first);
+  --color-professional-second: var(--professional-second);
+  --color-professional-third: var(--professional-third);
+  --color-professional-fourth: var(--professional-fourth);
+  --color-professional-fifth: var(--professional-fifth);
 
-  --color-professional-primary-alt-1: var(--professional-primary-alt-1);
-  --color-professional-primary-alt-2: var(--professional-primary-alt-2);
-  --color-professional-primary-alt-3: var(--professional-primary-alt-3);
-  --color-professional-primary-alt-4: var(--professional-primary-alt-4);
-  --color-professional-primary-alt-5: var(--professional-primary-alt-5);
+  --color-professional-first-alt: var(--professional-first-alt);
+  --color-professional-second-alt: var(--professional-second-alt);
+  --color-professional-third-alt: var(--professional-third-alt);
+  --color-professional-fourth-alt: var(--professional-fourth-alt);
+  --color-professional-fifth-alt: var(--professional-fifth-alt);
 
-  --color-professional-secondary: var(--professional-secondary);
+  --color-professional-minor: var(--professional-minor);
   --color-professional-success: var(--professional-success);
   --color-professional-error: var(--professional-danger);
   --color-professional-info: var(--professional-info);
@@ -76,6 +76,16 @@
   --color-professional-light: var(--professional-light);
   --color-professional-dark: var(--professional-dark);
   --color-professional-gray: var(--professional-gray);
+  --color-professional-paper: var(--professional-paper);
+
+  --color-professional-minor-alt: var(--professional-minor-alt);
+  --color-professional-success-alt: var(--professional-success-alt);
+  --color-professional-info-alt: var(--professional-info-alt);
+  --color-professional-warning-alt: var(--professional-warning-alt);
+  --color-professional-danger-alt: var(--professional-danger-alt);
+  --color-professional-light-alt: var(--professional-light-alt);
+  --color-professional-dark-alt: var(--professional-dark-alt);
+  --color-professional-gray-alt: var(--professional-gray-alt);
 
   --color-professional-blue: var(--professional-blue);
   --color-professional-indigo: var(--professional-indigo);
@@ -89,7 +99,6 @@
   --color-professional-cyan: var(--professional-cyan);
   --color-professional-black: var(--professional-black);
   --color-professional-white: var(--professional-white);
-  --color-professional-gray: var(--professional-gray);
   --color-professional-gray-dark: var(--professional-gray-dark);
 
   --color-ground: var(--ground);
@@ -134,39 +143,13 @@
   --professional-main: #ec6683;
   --professional-sub: #e091a0;
 
-  --professional-primary-1: #696cff;
-  --professional-primary-2: #0d9394;
-  --professional-primary-3: #ffab1d;
-  --professional-primary-4: #eb3d63;
-  --professional-primary-5: #2092ec;
+  --professional-first: #696cff;
+  --professional-second: #0d9394;
+  --professional-third: #ffab1d;
+  --professional-fourth: #eb3d63;
+  --professional-fifth: #2092ec;
 
-  --professional-primary-alt-1: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-primary-1)
-  );
-  --professional-primary-alt-2: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-primary-2)
-  );
-  --professional-primary-alt-3: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-primary-3)
-  );
-  --professional-primary-alt-4: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-primary-4)
-  );
-  --professional-primary-alt-5: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-primary-5)
-  );
-
-  --professional-secondary: #8592a3;
+  --professional-minor: #8592a3;
   --professional-success: #71dd37;
   --professional-info: #03c3ec;
   --professional-warning: #ffab00;
@@ -176,47 +159,6 @@
   --professional-dark: #2b2c40;
   --professional-gray: #91979f;
   --professional-paper: #ffffff;
-
-  --professional-secondary-alt: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-secondary)
-  );
-  --professional-success-alt: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-secondary)
-  );
-  --professional-info-alt: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-secondary)
-  );
-  --professional-warning-alt: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-secondary)
-  );
-  --professional-danger-alt: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-secondary)
-  );
-  --professional-light-alt: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-secondary)
-  );
-  --professional-dark-alt: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-secondary)
-  );
-  --professional-gray-alt: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-secondary)
-  );
 
   --professional-blue: #007bff;
   --professional-indigo: #6610f2;
@@ -230,7 +172,6 @@
   --professional-cyan: #03c3ec;
   --professional-black: #22303e;
   --professional-white: #ffffff;
-  --professional-gray: #7a838b;
   --professional-gray-dark: #4e5965;
 
   --ground: oklch(0.556 0 0);
@@ -274,39 +215,13 @@
   --professional-main: #ec6683;
   --professional-sub: #f4b2bd;
 
-  --professional-primary-1: #696cff;
-  --professional-primary-2: #0d9394;
-  --professional-primary-3: #ffab1d;
-  --professional-primary-4: #eb3d63;
-  --professional-primary-5: #2092ec;
+  --professional-first: #696cff;
+  --professional-second: #0d9394;
+  --professional-third: #ffab1d;
+  --professional-fourth: #eb3d63;
+  --professional-fifth: #2092ec;
 
-  --professional-primary-alt-1: color-mix(
-    in sRGB,
-    var(--professional-dark) 84%,
-    var(--professional-primary-1)
-  );
-  --professional-primary-alt-2: color-mix(
-    in sRGB,
-    var(--professional-dark) 84%,
-    var(--professional-primary-2)
-  );
-  --professional-primary-alt-3: color-mix(
-    in sRGB,
-    var(--professional-dark) 84%,
-    var(--professional-primary-3)
-  );
-  --professional-primary-alt-4: color-mix(
-    in sRGB,
-    var(--professional-dark) 84%,
-    var(--professional-primary-4)
-  );
-  --professional-primary-alt-5: color-mix(
-    in sRGB,
-    var(--professional-dark) 84%,
-    var(--professional-primary-5)
-  );
-
-  --professional-secondary: #8592a3;
+  --professional-minor: #8592a3;
   --professional-success: #71dd37;
   --professional-info: #03c3ec;
   --professional-warning: #ffab00;
@@ -316,47 +231,6 @@
   --professional-dark: #6b6c9d;
   --professional-gray: #8f90a5;
   --professional-paper: #2b2c40;
-
-  --professional-secondary-alt: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-secondary)
-  );
-  --professional-success-alt: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-secondary)
-  );
-  --professional-info-alt: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-secondary)
-  );
-  --professional-warning-alt: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-secondary)
-  );
-  --professional-danger-alt: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-secondary)
-  );
-  --professional-light-alt: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-secondary)
-  );
-  --professional-dark-alt: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-secondary)
-  );
-  --professional-gray-alt: color-mix(
-    in sRGB,
-    var(--professional-paper) 84%,
-    var(--professional-secondary)
-  );
 
   --professional-blue: #007bff;
   --professional-indigo: #6610f2;
@@ -370,12 +244,80 @@
   --professional-cyan: #03c3ec;
   --professional-black: #22303e;
   --professional-white: #ffffff;
-  --professional-gray: #7a838b;
   --professional-gray-dark: #4e5965;
 
   --ground: oklch(0.556 0 0);
   --paint: #737373;
   --chart: oklch(0.556 0 0);
+}
+
+:root,
+.dark {
+  --professional-first-alt: color-mix(
+    in srgb,
+    var(--professional-paper) 84%,
+    var(--professional-first)
+  );
+  --professional-second-alt: color-mix(
+    in srgb,
+    var(--professional-paper) 84%,
+    var(--professional-second)
+  );
+  --professional-third-alt: color-mix(
+    in srgb,
+    var(--professional-paper) 84%,
+    var(--professional-third)
+  );
+  --professional-fourth-alt: color-mix(
+    in srgb,
+    var(--professional-paper) 84%,
+    var(--professional-fourth)
+  );
+  --professional-fifth-alt: color-mix(
+    in srgb,
+    var(--professional-paper) 84%,
+    var(--professional-fifth)
+  );
+  --professional-minor-alt: color-mix(
+    in srgb,
+    var(--professional-paper) 84%,
+    var(--professional-minor)
+  );
+  --professional-success-alt: color-mix(
+    in srgb,
+    var(--professional-paper) 84%,
+    var(--professional-success)
+  );
+  --professional-info-alt: color-mix(
+    in srgb,
+    var(--professional-paper) 84%,
+    var(--professional-info)
+  );
+  --professional-warning-alt: color-mix(
+    in srgb,
+    var(--professional-paper) 84%,
+    var(--professional-warning)
+  );
+  --professional-danger-alt: color-mix(
+    in srgb,
+    var(--professional-paper) 84%,
+    var(--professional-danger)
+  );
+  --professional-light-alt: color-mix(
+    in srgb,
+    var(--professional-paper) 84%,
+    var(--professional-light)
+  );
+  --professional-dark-alt: color-mix(
+    in srgb,
+    var(--professional-paper) 84%,
+    var(--professional-dark)
+  );
+  --professional-gray-alt: color-mix(
+    in srgb,
+    var(--professional-paper) 84%,
+    var(--professional-gray)
+  );
 }
 
 @layer base {

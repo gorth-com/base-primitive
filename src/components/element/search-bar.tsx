@@ -111,7 +111,6 @@ export function SearchMarket({ placeholder, onPress }: SearchBarHolderProps) {
 
 export function SearchBarHolder({
   placeholder = "Tìm kiếm...",
-  onPress,
 }: SearchBarHolderProps) {
   return (
     <div
@@ -255,11 +254,11 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                   {sec.heading}
                 </div>
                 <ul className="">
-                  {sec.items.length === 0 && (
+                  {sec.items.length === 0 ? (
                     <li className="px-2 py-6 text-sm text-muted-foreground">
                       Không tìm thấy kết quả.
                     </li>
-                  )}
+                  ) : null}
                   {sec.items.map((it) => (
                     <li key={it.href}>
                       <button
@@ -283,7 +282,7 @@ export function SearchDialog({ open, onOpenChange }: SearchDialogProps) {
                     </li>
                   ))}
                 </ul>
-                {i < filtered.length - 1 && <Separator className="my-4" />}
+                {i < filtered.length - 1 ? <Separator className="my-4" /> : null}
               </div>
             ))}
           </div>

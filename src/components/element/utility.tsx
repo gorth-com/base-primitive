@@ -55,12 +55,7 @@ function UtilityItem({
   );
 }
 
-export function Utility({
-  className,
-  ...props
-}: React.ComponentProps<"span"> & {
-  className?: string;
-}) {
+export function Utility(_props: React.ComponentProps<"span">) {
   const utilities = [
     {
       icon: Calendar,

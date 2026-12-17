@@ -27,7 +27,7 @@ const tabsListVariants = cva(
   {
     variants: {
       variant: {
-        default: "rounded-lg",
+        default: "rounded-lg bg-muted",
         line: "rounded-none",
       },
     },
@@ -53,9 +53,8 @@ function TabsList({
 }
 
 const tabsTriggerVariants = cva([
-  "not-data-active:hover:text-foreground", // border border-transparent select-none cursor-pointer after:pointer-events-none
-  "relative inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-md p-2.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors duration-100 motion-reduce:transition-none group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start hover:border-border not-data-active:hover:bg-muted focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-active:bg-primary data-active:text-primary-foreground dark:data-active:border-transparent [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
-  "group-data-[variant=line]/tabs-list:data-active:bg-transparent group-data-[variant=line]/tabs-list:data-active:text-foreground",
+  "relative inline-flex h-9 flex-1 items-center justify-center gap-2 rounded-md p-2.5 text-sm font-medium whitespace-nowrap text-foreground/60 dark:text-muted-foreground transition-colors duration-100 motion-reduce:transition-none group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start hover:text-foreground dark:hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-active:bg-background data-active:text-foreground dark:data-active:bg-input/30 dark:data-active:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group-data-[variant=line]/tabs-list:data-active:bg-transparent dark:group-data-[variant=line]/tabs-list:data-active:bg-transparent group-data-[variant=line]/tabs-list:data-active:text-foreground",
   "group-data-[variant=line]/tabs-list:data-active:after:pointer-events-none group-data-[variant=line]/tabs-list:data-active:after:absolute group-data-[variant=line]/tabs-list:data-active:after:bg-foreground",
   "group-data-[variant=line]/tabs-list:data-active:data-[orientation=horizontal]:after:inset-x-0 group-data-[variant=line]/tabs-list:data-active:data-[orientation=horizontal]:after:bottom-0 group-data-[variant=line]/tabs-list:data-active:data-[orientation=horizontal]:after:h-0.5",
   "group-data-[variant=line]/tabs-list:data-active:data-[orientation=vertical]:after:inset-y-0 group-data-[variant=line]/tabs-list:data-active:data-[orientation=vertical]:after:end-0 group-data-[variant=line]/tabs-list:data-active:data-[orientation=vertical]:after:w-0.5",
@@ -71,21 +70,12 @@ function TabsTrigger({ className, ...props }: TabsPrimitive.Tab.Props) {
   );
 }
 
-function TabsContent({ className, ...props }: TabsPrimitive.Panel.Props) {
-  return (
-    <TabsPrimitive.Panel
-      data-slot="tabs-content"
-      className={cn("flex-1 text-sm outline-none", className)}
-      {...props}
-    />
-  );
-}
-
 export {
   Tabs,
   TabsList,
   TabsTrigger,
-  TabsContent,
   tabsListVariants,
   tabsTriggerVariants,
 };
+
+export { TabsContent } from "@/components/ui/tabs";

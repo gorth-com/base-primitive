@@ -43,18 +43,14 @@ function trendTone({ isActive = 0, inverse = false }: StatsBoxProps) {
   return isActive * (inverse ? -1 : 1);
 }
 
-function Trend({
+function TrendContent({
   data,
-  appearance = "outline",
-  arrows = "trend",
+  arrows,
 }: {
   data: StatsBoxProps;
-  appearance?: "outline" | "default" | "soft" | "text";
-  arrows?: "trend" | "diagonal" | "vertical" | "none";
+  arrows: "trend" | "diagonal" | "vertical" | "none";
 }) {
-  if (!hasValue(data.change) && data.isActive === undefined) return null;
   const direction = data.isActive ?? 0;
-  const tone = trendTone(data);
   const icons =
     arrows === "diagonal"
       ? [ArrowDownRight, ArrowRight, ArrowUpRight]
@@ -62,7 +58,7 @@ function Trend({
         ? [ArrowDown, Minus, ArrowUp]
         : [TrendingDown, Minus, TrendingUp];
   const Icon = icons[direction + 1];
-  const content = (
+  return (
     <>
       <span className="sr-only">
         {direction === 1
@@ -72,57 +68,69 @@ function Trend({
             : "Unchanged"}
         :{" "}
       </span>
-      {(arrows !== "none" || !hasValue(data.change)) && (
+      {arrows !== "none" || !hasValue(data.change) ? (
         <Icon aria-hidden="true" className="size-3" />
-      )}
+      ) : null}
       {data.change}
     </>
   );
-
-  if (appearance === "text") {
-    return (
-      <span
-        data-slot="stats-change"
-        data-direction={direction}
-        className={cn(
-          "inline-flex items-center gap-1",
-          tone > 0
-            ? positiveClass
-            : tone < 0
-              ? "text-destructive"
-              : "text-muted-foreground",
-        )}
-      >
-        {content}
-      </span>
-    );
-  }
-
+}
+function Trend({
+  data,
+  appearance = "outline",
+  arrows = "trend",
+}: {
+  data: StatsBoxProps;
+  appearance?: "outline" | "default" | "soft" | "text";
+  arrows?: "trend" | "diagonal" | "vertical" | "none";
+}) {
+  const direction = data.isActive ?? 0;
+  const tone = trendTone(data);
   return (
-    <Badge
-      data-slot="stats-change"
-      data-direction={direction}
-      variant={
-        appearance === "default"
-          ? tone < 0
-            ? "destructive"
-            : tone > 0
-              ? "default"
-              : "secondary"
-          : "outline"
-      }
-      className={cn(
-        appearance !== "default" &&
-          (tone > 0
-            ? positiveBadgeClass
-            : tone < 0
-              ? negativeBadgeClass
-              : neutralBadgeClass),
-        appearance === "soft" && "border-transparent",
+    <>
+      {!hasValue(data.change) &&
+      data.isActive === undefined ? null : appearance === "text" ? (
+        <span
+          data-slot="stats-change"
+          data-direction={direction}
+          className={cn(
+            "inline-flex items-center gap-1",
+            tone > 0
+              ? positiveClass
+              : tone < 0
+                ? "text-destructive"
+                : "text-muted-foreground",
+          )}
+        >
+          <TrendContent data={data} arrows={arrows} />
+        </span>
+      ) : (
+        <Badge
+          data-slot="stats-change"
+          data-direction={direction}
+          variant={
+            appearance === "default"
+              ? tone < 0
+                ? "destructive"
+                : tone > 0
+                  ? "default"
+                  : "secondary"
+              : "outline"
+          }
+          className={cn(
+            appearance !== "default" &&
+              (tone > 0
+                ? positiveBadgeClass
+                : tone < 0
+                  ? negativeBadgeClass
+                  : neutralBadgeClass),
+            appearance === "soft" && "border-transparent",
+          )}
+        >
+          <TrendContent data={data} arrows={arrows} />
+        </Badge>
       )}
-    >
-      {content}
-    </Badge>
+    </>
   );
 }
 
@@ -133,18 +141,21 @@ function IconBox({
   icon?: LucideIcon;
   small?: boolean;
 }) {
-  if (!Icon) return null;
   return (
-    <div
-      data-slot="stats-icon"
-      className={
-        small
-          ? "grid size-6 shrink-0 place-items-center rounded-sm bg-muted"
-          : "grid size-7 shrink-0 place-items-center rounded-lg border bg-muted text-muted-foreground"
-      }
-    >
-      <Icon aria-hidden="true" className={small ? "size-3" : "size-4"} />
-    </div>
+    <>
+      {Icon ? (
+        <div
+          data-slot="stats-icon"
+          className={
+            small
+              ? "grid size-6 shrink-0 place-items-center rounded-sm bg-muted"
+              : "grid size-7 shrink-0 place-items-center rounded-lg border bg-muted text-muted-foreground"
+          }
+        >
+          <Icon aria-hidden="true" className={small ? "size-3" : "size-4"} />
+        </div>
+      ) : null}
+    </>
   );
 }
 
@@ -157,23 +168,25 @@ function HeaderAction({
   icon: LucideIcon;
   small?: boolean;
 }) {
-  if (data.action !== undefined) return <>{data.action}</>;
-  if (data.url) {
-    return (
-      <a
-        href={data.url}
-        aria-label={`View ${data.title}`}
-        className="inline-flex rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-      >
-        <Icon aria-hidden="true" className={small ? "size-3" : "size-4"} />
-      </a>
-    );
-  }
   return (
-    <Icon
-      aria-hidden="true"
-      className={small ? "size-3 text-muted-foreground" : "size-4"}
-    />
+    <>
+      {data.action !== undefined ? (
+        data.action
+      ) : data.url ? (
+        <a
+          href={data.url}
+          aria-label={`View ${data.title}`}
+          className="inline-flex rounded-sm text-muted-foreground hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+        >
+          <Icon aria-hidden="true" className={small ? "size-3" : "size-4"} />
+        </a>
+      ) : (
+        <Icon
+          aria-hidden="true"
+          className={small ? "size-3 text-muted-foreground" : "size-4"}
+        />
+      )}
+    </>
   );
 }
 
@@ -185,18 +198,26 @@ function Comparison({
   from?: boolean;
 }) {
   const previous = hasValue(data.previous);
-  if (!previous && !data.description) return null;
   return (
-    <p data-slot="stats-description" className="text-sm text-muted-foreground">
-      {previous && (
-        <>
-          {from && "from "}
-          <span className="font-medium text-foreground">{data.previous}</span>
-          {data.description && (from ? " · " : " ")}
-        </>
-      )}
-      {data.description}
-    </p>
+    <>
+      {previous || data.description ? (
+        <p
+          data-slot="stats-description"
+          className="text-sm text-muted-foreground"
+        >
+          {previous ? (
+            <>
+              {from ? "from " : null}
+              <span className="font-medium text-foreground">
+                {data.previous}
+              </span>
+              {data.description ? (from ? " · " : " ") : null}
+            </>
+          ) : null}
+          {data.description}
+        </p>
+      ) : null}
+    </>
   );
 }
 
@@ -229,9 +250,11 @@ export function StatsBox(data: StatsBoxProps) {
     <Box data={data} variant="standard">
       <CardHeader>
         <CardDescription>{data.title}</CardDescription>
-        {(data.icon || data.action) && (
-          <CardAction>{data.action ?? <IconBox icon={data.icon} />}</CardAction>
-        )}
+        {data.icon || data.action ? (
+          <CardAction>
+            {data.action != null ? data.action : <IconBox icon={data.icon} />}
+          </CardAction>
+        ) : null}
       </CardHeader>
       <CardContent>
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -258,13 +281,13 @@ export function StatsBoxDefault(data: StatsBoxProps) {
       className="bg-linear-to-t from-primary/5 to-card shadow-xs dark:bg-card"
     >
       <CardHeader>
-        {data.icon && (
+        {data.icon ? (
           <CardTitle>
             <IconBox icon={data.icon} />
           </CardTitle>
-        )}
+        ) : null}
         <CardDescription>{data.title}</CardDescription>
-        {data.action && <CardAction>{data.action}</CardAction>}
+        {data.action ? <CardAction>{data.action}</CardAction> : null}
       </CardHeader>
       <CardContent className="gap-1">
         <div className="flex flex-wrap items-center gap-2">
@@ -311,9 +334,11 @@ export function StatsBoxFinance(data: StatsBoxProps) {
     <Box data={data} variant="finance" className="gap-5">
       <CardHeader>
         <CardTitle className="font-normal">{data.title}</CardTitle>
-        {(data.icon || data.action) && (
-          <CardAction>{data.action ?? <IconBox icon={data.icon} />}</CardAction>
-        )}
+        {data.icon || data.action ? (
+          <CardAction>
+            {data.action != null ? data.action : <IconBox icon={data.icon} />}
+          </CardAction>
+        ) : null}
       </CardHeader>
       <CardContent className="items-end gap-3 text-right">
         <div className="space-y-1">
@@ -402,24 +427,30 @@ export function StatsBoxEcommerce(data: StatsBoxProps) {
         >
           {data.number}
         </CardDescription>
-        {(data.icon || data.action) && (
+        {data.icon || data.action ? (
           <CardAction>
-            {data.action ?? <IconBox icon={data.icon} small />}
+            {data.action != null ? (
+              data.action
+            ) : (
+              <IconBox icon={data.icon} small />
+            )}
           </CardAction>
-        )}
+        ) : null}
       </CardHeader>
       <CardContent>
         <p className="text-sm">
           <Trend data={data} appearance="text" arrows="none" />
-          {data.description && (
+          {data.description ? (
             <span
               data-slot="stats-description"
               className="text-muted-foreground"
             >
-              {(hasValue(data.change) || data.isActive !== undefined) && " "}
+              {hasValue(data.change) || data.isActive !== undefined
+                ? " "
+                : null}
               {data.description}
             </span>
-          )}
+          ) : null}
         </p>
       </CardContent>
     </Box>

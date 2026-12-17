@@ -4,6 +4,7 @@ React UI components, Tailwind CSS themes, layouts, hooks, and TanStack integrati
 
 | Includes                        | Public imports                                             |
 | ------------------------------- | ---------------------------------------------------------- |
+| Base components                 | `@gorth-com/primitive/base/*`                              |
 | Custom components               | `@gorth-com/primitive/custom/*`                            |
 | Default components and patterns | `@gorth-com/primitive/default/*`, `pattern/*`              |
 | Layouts, providers, and hooks   | `@gorth-com/primitive/layouts/*`, `providers/*`, `hooks/*` |
@@ -44,8 +45,12 @@ registers its own component sources and build output, so consumers do not need a
 @source "../**/*.{ts,tsx}";
 ```
 
+The `base/*` entry points use the custom component when available and re-export
+the matching UI component for the rest of the catalog. Import compound
+components and their hooks from the same entry point, such as `base/sidebar`.
+
 ```tsx
-import { Button } from "@gorth-com/primitive/custom/button";
+import { Button } from "@gorth-com/primitive/base/button";
 
 export function Demo() {
   return <Button>Click me</Button>;

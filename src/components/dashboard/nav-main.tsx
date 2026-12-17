@@ -30,7 +30,7 @@ import {
   useSidebar,
 } from "@/components/custom/sidebar";
 import { cn } from "cn";
-import { NavCoreProps, NavMainItem } from "@/utils/interface";
+import type { NavCoreProps, NavMainItem } from "@/utils/interface";
 
 function isPathActive(pathname: string, url: string) {
   return url !== "#" && pathname === url;
@@ -100,6 +100,7 @@ function NavItems({ items, ...props }: NavCoreProps) {
                       <DropdownMenuSeparator />
                       {item.items?.map((child, childIndex) => {
                         const active = isPathActive(pathname, child.url);
+                        const Icon = child.icon ?? (active ? CircleDot : CircleSmall);
                         return (
                           <DropdownMenuItem
                             key={`${child.title}-${child.url}-${childIndex}`}
@@ -114,11 +115,7 @@ function NavItems({ items, ...props }: NavCoreProps) {
                               />
                             }
                           >
-                            {active ? (
-                              <CircleDot className="size-4 shrink-0 text-muted-foreground" />
-                            ) : (
-                              <CircleSmall className="size-4 shrink-0 text-muted-foreground" />
-                            )}
+                            <Icon className="size-4 shrink-0 text-muted-foreground" />
                             <span className="max-w-48 text-wrap">
                               {child.title}
                             </span>
@@ -161,6 +158,7 @@ function NavItems({ items, ...props }: NavCoreProps) {
                 <SidebarMenuSub>
                   {item.items?.map((child, childIndex) => {
                     const active = isPathActive(pathname, child.url);
+                    const Icon = child.icon ?? (active ? CircleDot : CircleSmall);
                     return (
                       <SidebarMenuSubItem
                         key={`${child.title}-${child.url}-${childIndex}`}
@@ -171,12 +169,8 @@ function NavItems({ items, ...props }: NavCoreProps) {
                             <Link href={child.url} onClick={closeMobile} />
                           }
                         >
-                          {active ? (
-                            <CircleDot className="size-4 shrink-0 text-muted-foreground" />
-                          ) : (
-                            <CircleSmall className="size-4 shrink-0 text-muted-foreground" />
-                          )}
-                          <span className="text-sm text-foreground">
+                          <Icon className="size-4 shrink-0" />
+                          <span className="text-sm">
                             {child.title}
                           </span>
                         </SidebarMenuSubButton>
