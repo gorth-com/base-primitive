@@ -129,7 +129,7 @@ function NavItems({ items, ...props }: NavCoreProps) {
             );
           }
 
-          const open = openItems[key] ?? childActive;
+          const open = openItems[key] ?? (childActive || item.isActive === true);
           const parentActive = directActive || (childActive && !open);
 
           return (

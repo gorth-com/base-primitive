@@ -45,7 +45,7 @@ export function MessSidebar({ data, auth, ...props }: MessSidebarProps) {
       {/* This will make the sidebar appear as icons. */}
       <Sidebar
         collapsible="none"
-        className="w-[calc(var(--sidebar-width-icon)+1px)]! border-r"
+        className="w-(--sidebar-width-icon)! divider-r inset-shadow-sidebar-border"
       >
         <SidebarHeader>
           <SidebarMenu>
@@ -151,7 +151,7 @@ export function MessSidebar({ data, auth, ...props }: MessSidebarProps) {
       {/* This is the second sidebar */}
       {/* We disable collapsible and let it fill remaining space */}
       <Sidebar collapsible="none" className="hidden flex-1 md:flex">
-        <SidebarHeader className="gap-3.5 border-b p-4">
+        <SidebarHeader className="gap-3.5 p-4 divider-b">
           <div className="flex w-full items-center justify-between">
             <div className="text-base font-medium text-foreground">
               {activeItem?.title}
@@ -172,7 +172,7 @@ export function MessSidebar({ data, auth, ...props }: MessSidebarProps) {
                   key={mail.email}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "flex flex-col items-start gap-2 border-b p-4 text-sm leading-tight whitespace-nowrap last:border-b-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                    "flex flex-col items-start gap-2 p-4 text-sm leading-tight whitespace-nowrap not-last:divider-b hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
                     activeMessageId === mail.email &&
                       "bg-sidebar-accent text-sidebar-accent-foreground",
                   )}

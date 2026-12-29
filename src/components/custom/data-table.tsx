@@ -182,7 +182,7 @@ export function DataTableSearchInput({
   );
 }
 
-function DataTableToolbar<TData extends RowData>({
+export function DataTableToolbar<TData extends RowData>({
   table,
   nav,
   labels,
@@ -332,7 +332,7 @@ function DataTableToolbar<TData extends RowData>({
           {actions}
         </div>
       </CardHeader>
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t px-6 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 divider-t px-6 py-4">
         <div className="flex flex-wrap items-center gap-2">{filters}</div>
         <div className="ms-auto flex items-center gap-2">
           {pageSizeSelect}
@@ -899,7 +899,7 @@ export function DataTable<TData extends RowData>({
           onPaginationChange({ pageIndex: 0, pageSize });
         }}
       />
-      <div className="border-y">
+      <div className="divider-t">
         <Table className="w-full table-fixed">
           <TableHeader className="h-12">
             {table.getHeaderGroups().map((headerGroup) => (
@@ -988,7 +988,7 @@ export function DataTable<TData extends RowData>({
           </TableBody>
         </Table>
       </div>
-      <CardFooter className="block py-6">
+      <CardFooter className="block divider-t py-6">
         <DataTablePagination
           table={table}
           onPageChangeStart={startPaginationProgress}

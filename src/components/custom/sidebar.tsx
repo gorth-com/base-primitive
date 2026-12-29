@@ -30,6 +30,8 @@ const SIDEBAR_WIDTH = "16rem"
 const SIDEBAR_WIDTH_MOBILE = "18rem"
 const SIDEBAR_WIDTH_ICON = "3.25rem"
 const SIDEBAR_KEYBOARD_SHORTCUT = "b"
+const sidebarEdge =
+  "after:pointer-events-none after:absolute after:inset-0 after:inset-shadow-sidebar-border data-[side=left]:after:divider-r data-[side=right]:after:divider-l"
 
 type SidebarContextProps = {
   state: "expanded" | "collapsed"
@@ -189,7 +191,10 @@ function Sidebar({
           data-slot="sidebar"
           data-behavior={variant}
           data-mobile="true"
-          className="w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground"
+          className={cn(
+            "w-(--sidebar-width) bg-sidebar p-0 text-sidebar-foreground data-[side=left]:border-r-0 data-[side=right]:border-l-0",
+            sidebarEdge
+          )}
           style={
             {
               "--sidebar-width": SIDEBAR_WIDTH_MOBILE,
@@ -236,7 +241,8 @@ function Sidebar({
           // Adjust the padding for floating and inset variants.
           variant === "floating" || variant === "inset"
             ? "p-2 group-data-[collapsible=icon]:w-[calc(var(--sidebar-width-icon)+(--spacing(4))+2px)]"
-            : "group-data-[collapsible=icon]:w-(--sidebar-width-icon) group-data-[side=left]:border-r group-data-[side=right]:border-l",
+            : "group-data-[collapsible=icon]:w-(--sidebar-width-icon)",
+          variant === "sidebar" && sidebarEdge,
           className
         )}
         {...props}
@@ -244,7 +250,7 @@ function Sidebar({
         <div
           data-sidebar="sidebar"
           data-slot="sidebar-inner"
-          className="flex size-full flex-col bg-sidebar group-data-[behavior=floating]:rounded-lg group-data-[behavior=floating]:shadow-sm group-data-[behavior=floating]:ring-1 group-data-[behavior=floating]:ring-sidebar-border"
+          className="flex size-full flex-col bg-sidebar group-data-[behavior=floating]:rounded-lg group-data-[behavior=floating]:shadow-sm group-data-[behavior=floating]:divider group-data-[behavior=floating]:inset-shadow-sidebar-border"
         >
           {children}
         </div>
@@ -422,7 +428,7 @@ function SidebarGroupAction({
 // )
 
 const sidebarMenuInteractionClasses =
-  "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground"
+  "focus-visible:ring-inset hover:bg-sidebar-accent hover:text-sidebar-accent-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground"
 
 const sidebarMenuButtonVariants = cva(
   [
@@ -598,7 +604,7 @@ function SidebarMenuSub({ className, ...props }: React.ComponentProps<"ul">) {
       data-sidebar="menu-sub"
       className={cn(
         // "mx-3.5 flex min-w-0 translate-x-px flex-col gap-1 border-l border-sidebar-border px-2.5 py-0.5 group-data-[collapsible=icon]:hidden",
-        "flex min-w-0 translate-x-px flex-col gap-1 border-sidebar-border pt-1 group-data-[collapsible=icon]:hidden",
+        "flex min-w-0 translate-x-px flex-col gap-1 pt-1 group-data-[collapsible=icon]:hidden",
         className
       )}
       {...props}

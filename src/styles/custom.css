@@ -1,0 +1,97 @@
+@utility table-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+
+  &::-webkit-scrollbar {
+    height: 0.25rem;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 9999px;
+  }
+}
+
+/* Keep adjacent edges composable without passing them to nested cells. */
+@property --divider-t {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --divider-r {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --divider-b {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --divider-l {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@utility divider-edges {
+  --divider-color: var(--tw-inset-shadow-color, var(--border));
+  @apply inset-shadow-[0_var(--divider-t)_0_var(--divider-color),var(--divider-r)_0_0_var(--divider-color),0_var(--divider-b)_0_var(--divider-color),var(--divider-l)_0_0_var(--divider-color)];
+}
+
+@utility divider-t {
+  --divider-t: 1px;
+  @apply divider-edges;
+}
+
+@utility divider-r {
+  --divider-r: -1px;
+  @apply divider-edges;
+}
+
+@utility divider-b {
+  --divider-b: -1px;
+  @apply divider-edges;
+}
+
+@utility divider-l {
+  --divider-l: 1px;
+  @apply divider-edges;
+}
+
+@utility divider-x {
+  @apply divider-l divider-r;
+}
+
+@utility divider-y {
+  @apply divider-t divider-b;
+}
+
+@utility divider {
+  @apply inset-shadow-[0_0_0_1px_var(--border)];
+}
+
+@utility divider-s {
+  &:dir(ltr) {
+    @apply divider-l;
+  }
+  &:dir(rtl) {
+    @apply divider-r;
+  }
+}
+
+@utility divider-e {
+  &:dir(ltr) {
+    @apply divider-r;
+  }
+  &:dir(rtl) {
+    @apply divider-l;
+  }
+}

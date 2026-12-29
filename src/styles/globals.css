@@ -4,6 +4,7 @@
 @import "./paint.css";
 @import "./chart.css";
 @import "./typeset.css";
+@import "./custom.css";
 
 @custom-variant dark (&:is(.dark *));
 @source "../";

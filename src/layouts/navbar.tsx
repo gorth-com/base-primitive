@@ -21,9 +21,6 @@ import { Separator } from "@/components/ui/separator";
 import { NavUser } from "@/components/dashboard/nav-user";
 import {
   Menu,
-  User,
-  LogIn,
-  KeySquare,
   Phone,
   Clock,
   MapPin,
@@ -49,7 +46,7 @@ export function Navbar({
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
+    <header className="sticky top-0 z-50 w-full divider-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
       {top ? (
         top
       ) : (
@@ -222,10 +219,10 @@ export function Navbar({
   );
 }
 
-export function NavbarOld({ children }: { children: React.ReactNode }) {
+export function NavbarOld(_props: { children: React.ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
 
-  const navigation = [
+  const _navigation = [
     {
       title: "Thực đơn",
       href: "/menu",
@@ -279,7 +276,7 @@ export function NavbarOld({ children }: { children: React.ReactNode }) {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
+    <header className="sticky top-0 z-50 w-full divider-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
       {/* <div className="bg-professional-main text-white py-2 hidden">
        <div className="container mx-auto px-6">
        <div className="flex items-center justify-between text-sm">

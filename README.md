@@ -5,8 +5,7 @@ React UI components, Tailwind CSS themes, layouts, hooks, and TanStack integrati
 | Includes                        | Public imports                                             |
 | ------------------------------- | ---------------------------------------------------------- |
 | Base components                 | `@gorth-com/primitive/base/*`                              |
-| Custom components               | `@gorth-com/primitive/custom/*`                            |
-| Default components and patterns | `@gorth-com/primitive/default/*`, `pattern/*`              |
+| Patterns                        | `@gorth-com/primitive/pattern/*`                           |
 | Layouts, providers, and hooks   | `@gorth-com/primitive/layouts/*`, `providers/*`, `hooks/*` |
 | TanStack, icons, and utilities  | `@gorth-com/primitive/cores/*`, `utils/*`                  |
 | Shared styles and assets        | `@gorth-com/primitive/globals.css`, `assets/*`             |
@@ -65,7 +64,7 @@ already mounts that provider, so applications do not need another progress wrapp
 ```tsx
 "use client";
 
-import { Button } from "@gorth-com/primitive/custom/button";
+import { Button } from "@gorth-com/primitive/base/button";
 import { useProgress } from "@gorth-com/primitive/hooks/use-progress";
 
 export function SaveButton({ save }: { save: () => Promise<void> }) {

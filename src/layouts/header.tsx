@@ -155,7 +155,7 @@ export function Header({
       className={cn(
         "z-50 w-full shrink-0 data-[behavior=sticky]:sticky data-[behavior=sticky]:top-0",
         !floating &&
-        "bg-background/95 shadow-[inset_0_-1px_0_var(--border)] backdrop-blur supports-[backdrop-filter]:bg-background/80",
+        "bg-background/95 divider-b backdrop-blur supports-[backdrop-filter]:bg-background/80",
         inset && "rounded-t-xl",
       )}
     >
@@ -171,7 +171,7 @@ export function Header({
             "h-14 w-full",
             !dashboard && !floating && "container mx-auto",
             floating &&
-            "rounded-lg bg-background/95 shadow-sm ring-1 ring-sidebar-border backdrop-blur supports-[backdrop-filter]:bg-background/80",
+            "rounded-lg bg-background/95 shadow-sm divider inset-shadow-sidebar-border backdrop-blur supports-[backdrop-filter]:bg-background/80",
             inset && "rounded-t-xl",
           )}
         >
@@ -231,10 +231,10 @@ export function Header({
   )
 }
 
-export function HeaderOld({ top, bottom, left, right, user, auth, nav }: HeaderProps) {
+export function HeaderOld(_props: HeaderProps) {
 
   return (
-    <header className="flex h-16 items-center justify-between gap-4 border-b px-4">
+    <header className="flex h-16 items-center justify-between gap-4 divider-b px-4">
       <Link href="/" className="flex items-center gap-x-4">
         <svg fill="none" viewBox="0 0 44 44" className="size-9" aria-hidden>
           <path

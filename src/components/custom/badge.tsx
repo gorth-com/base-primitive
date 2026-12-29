@@ -8,7 +8,7 @@ const badgeVariants = cva(
   {
     variants: {
       intent: {
-        default: "[--intent:var(--primary)] [--on-intent:var(--color-white)]",
+        default: "[--intent:var(--primary)] [--on-intent:var(--primary-foreground)]",
         main: "[--intent:var(--professional-main)] [--on-intent:var(--color-white)]",
         sub: "[--intent:var(--professional-sub)] [--on-intent:var(--color-white)]",
         minor:

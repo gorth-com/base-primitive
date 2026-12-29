@@ -26,9 +26,9 @@ export function Footer({
       className={cn(
         "w-full",
         !floating &&
-        "bg-background/95 shadow-[inset_0_1px_0_var(--border)] backdrop-blur supports-[backdrop-filter]:bg-background/80",
+        "bg-background/95 divider-t backdrop-blur supports-[backdrop-filter]:bg-background/80",
         floating &&
-        "rounded-lg bg-background/95 shadow-sm ring-1 ring-sidebar-border backdrop-blur supports-[backdrop-filter]:bg-background/80",
+        "rounded-lg bg-background/95 shadow-sm divider inset-shadow-sidebar-border backdrop-blur supports-[backdrop-filter]:bg-background/80",
       )}
     >
       <div data-slot="footer-top" className="py-6">
@@ -102,8 +102,8 @@ export function Footer({
       className={cn(
         "h-14 w-full bg-background/95 text-muted-foreground backdrop-blur supports-[backdrop-filter]:bg-background/80",
         floating &&
-        "rounded-lg shadow-sm ring-1 ring-sidebar-border",
-        !floating && "shadow-[inset_0_1px_0_var(--border)]",
+        "rounded-lg shadow-sm divider inset-shadow-sidebar-border",
+        !floating && "divider-t",
         inset && "rounded-b-xl",
       )}
     >
@@ -141,10 +141,10 @@ export function Footer({
   )
 }
 
-export function FooterOld({ children }: { children: ReactNode }) {
+export function FooterOld(_props: { children: ReactNode }) {
 
   return (
-    <footer className="bottom-0 w-full border-t bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
+    <footer className="bottom-0 w-full divider-t bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
       <div className="container mx-auto p-6">
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8">
           {/* Logo và thông tin công ty - 2 cột */}
